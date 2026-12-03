@@ -1,0 +1,40 @@
+const fs=require('node:fs'), vm=require('node:vm'),assert=require('node:assert/strict');
+const html=fs.readFileSync('index.html','utf8');
+const canvas=new Proxy({}, {get(_o,p){return p==='createLinearGradient'?()=>({addColorStop(){}}):()=>{}},set(){return true}});
+const elements=new Map();
+const $=s=>{if(!elements.has(s))elements.set(s,{innerHTML:'',textContent:'',value:'',focus(){},setAttribute(){},getContext:()=>canvas,width:840,height:440});return elements.get(s)};
+const storage=new Map();
+const context=vm.createContext({console,assert,performance,location:{hash:''},document:{body:{dataset:{}},querySelector:$,addEventListener(){}},localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},window:{scrollTo(){},addEventListener(){},confirm(){return true}},cancelAnimationFrame(){},requestAnimationFrame(){return 1},setInterval(){}});
+const checks=String.raw`
+ assert.equal(($('#nav').innerHTML.match(/class="nav"/g)||[]).length,11);
+ route('learner');action('quick');
+ for(let n=0;n<10;n++){action('answer:'+qs[n][3]);action('check');action('next')}
+ action('submit');assert.match($('#app').innerHTML,/10 \/ 10/);
+ action('mock');action('next');submitQuiz();assert.match($('#app').innerHTML,/0 \/ 10/);
+ route('fleet');$('#alias').value='Training driver';$('#course').value='route';action('assign:fleet');
+ const a=state.assign.at(-1);action('assignment:'+a.id);
+ drive.z=177.9;drive.speed=12;clock=1000;loop(1033);assert.equal(lastDrive.reason,'Crossing collision');
+ action('repeat');drive.z=429.9;drive.speed=6;clock=1000;loop(1033);
+ assert.equal(a.status,'Completed');
+ route('court');$('#ref').value='DEMO-01';action('referral');const c=state.cases[0];
+ action('case:'+c.id);drive.z=429.9;drive.speed=6;clock=1000;loop(1033);
+ action('dispute:'+c.id);action('verify:'+c.id);assert.equal(c.status,'Verified');
+ route('insurance');$('#camp').value='Demo';$('#module').value='phone';action('campaign:insurance');assert.equal(state.campaign.length,4);
+ route('admin');$('#draft').value='Crossing';action('draft');action('approve:0');assert.equal(state.drafts[0].status,'Demo approved');
+ action('faultNet');action('drive:route');assert.equal(page,'branch');
+ route('admin');action('restore');route('matrix');assert.equal(matrix.length,30);
+ for(const id of Object.keys(tabs)){route(id);assert.ok($('#app').innerHTML.length>200)}
+ route('school');assert.match($('#app').innerHTML,/Demo learner A/);
+ route('map');for(const region of ['north','west','south']){
+  action('area:'+region);assert.match($('#app').innerHTML,/Load street map/);
+  action('drive:route');assert.equal(drive.region,region);
+  drive.z=areas[region].length-.1;drive.speed=6;clock=1000;loop(1033);
+  assert.equal(lastDrive.reason,'Completed');assert.equal(lastDrive.region,region);route('map');
+ }
+ route('sandbox');action('resetClean');assert.equal(state.assign.length,0);assert.equal(state.cases.length,0);assert.equal(state.history.length,0);
+ assert.equal(JSON.parse(localStorage.getItem(key)).seeded,false);
+ action('resetDemo');assert.equal(state.assign.length,4);assert.equal(state.cases.length,3);
+ state.theme='ocean';render();assert.equal(document.body.dataset.theme,'ocean');
+ console.log('Passed 11 navigation surfaces, guest quiz and mock, collision outcome, fleet completion, synthetic court verification, campaign, authoring, fallback and thirty-prompt coverage.');
+`;
+vm.runInContext(html.split('<script>')[1].split('</script>')[0]+checks,context);
