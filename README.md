@@ -1,2 +1,21 @@
-# SIDS-E-Testing-Saint-Lucia-Pilot
-E Testing Drivers Platform
+# SIDS E-Testing — Saint Lucia Partner Pilot
+
+A standalone road-safety and driver-education demonstration from OECS Trading. Open `index.html` directly in a browser or serve the repository root as a static site. The street-map embeds need internet access.
+
+## Try the pilot
+
+- **Learner Drivers** → take the free theory practice test, review explanations, and retry missed questions.
+- **Saint Lucia road atlas** → explore Union and Castries, Millennium Highway and Cul de Sac, or Vieux Fort. Open the street map or drive the related illustrative training course.
+- **Driving Schools & Instructors** → view the sample roster, assign a lesson, record an observation, and check completion.
+- **Fleet & Professional Drivers** → assign a course, run it, and test seat pricing and a fictional order.
+- **Insurance Companies / Road Safety Organisations** → create sample campaigns and launch challenges. **Transport Ministries** can submit hazard drafts for demo review. **Courts & Probation** can test synthetic referral records, and **Platform Administration** contains recovery drills and all 30 prompt links.
+- **Voice & settings** → choose the Saint Lucia, Caribbean reef, rainforest, or high-contrast theme.
+- **Demo data & reset** → reload samples, clear local records, or download the clean configuration manifest for Lovable.
+
+The sample drives are constructed training courses. Use the map and government links to view real geography and licensing information. Workspaces and transactions are fictional and browser-local. The prototype does not connect to live partner, payment, court, or AI systems. Use only fictional names and references.
+
+## Updates
+
+`index.html` is the canonical build and includes the interface, sample data, and simulator. Run `node test-demo.cjs` before publishing revisions. The checks cover application logic with browser stubs. Use real mobile browser testing for controls, rendering, speech, and external map availability.
+
+For GitHub Pages, configure Settings → Pages → Deploy from a branch, then select `main` and `/ (root)`. Future commits to that source update the partner demo.
