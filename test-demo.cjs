@@ -17,6 +17,22 @@ const checks=String.raw`
  for(const id of Object.keys(audience)){route('welcome');action('openAudience:'+id);assert.equal(page,id);assert.equal(state.prefs.audience,id)}
  route('welcome');assert.match($('#app').innerHTML,/Return to Platform Administration/);
  route('matrix');assert.ok(matrix.every(([n])=>productionNotes[n]));
+ route('checkout');assert.match($('#app').innerHTML,/No money moves/);
+ openCheckout('pass');action('createOrder');let payment=backend().orders[0];
+ action('pay:declined');assert.equal(payment.status,'Declined');action('useOrder:'+payment.id);assert.equal(page,'checkout');
+ action('createOrder');payment=backend().orders[0];action('pay:paid');action('pay:paid');
+ assert.equal(payment.status,'Paid');assert.equal(payment.eventKeys.length,1);
+ action('useOrder:'+payment.id);assert.equal(state.quiz.mode,'mock');submitQuiz();
+ openCheckout('fleet',2);action('createOrder');const order=backend().orders[0];assert.equal(order.total,2000);
+ action('pay:paid');action('useOrder:'+order.id);assert.equal(backend().profile,'fleet');
+ $('#enrol-'+order.id).value='Example A';action('enrol:'+order.id);action('enrol:'+order.id);
+ $('#enrol-'+order.id).value='Example B';action('enrol:'+order.id);
+ $('#enrol-'+order.id).value='Example C';action('enrol:'+order.id);assert.equal(backend().enrolments.length,2);
+ action('selectOrder:'+order.id);action('pay:refund');assert.equal(order.status,'Refunded');
+ assert.ok(backend().enrolments.every(x=>x.status==='Revoked'));
+ route('backend');action('demoConnection');action('demoJob');action('demoSync');assert.equal(backend().jobs[0].status,'Queued');
+ action('demoConnection');action('demoSync');action('demoSync');assert.deepEqual(backend().jobs.map(x=>x.status).join(','),'Synced');
+ console.log('Passed checkout decline/retry, duplicate event, course access, seat limits, refund and offline sync.');
  console.log('Passed welcome chooser, ten destinations, voice phrase matching, return shortcut and production coverage.');
  route('learner');action('quick');
  for(let n=0;n<10;n++){action('answer:'+qs[n][3]);action('check');action('next')}
