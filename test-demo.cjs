@@ -1,8 +1,8 @@
 const fs=require('node:fs'), vm=require('node:vm'),assert=require('node:assert/strict');
 const html=fs.readFileSync('index.html','utf8');
-const canvas=new Proxy({}, {get(_o,p){return p==='createLinearGradient'?()=>({addColorStop(){}}):()=>{}},set(){return true}});
+const canvas=new Proxy({}, {get(_o,p){return ['createLinearGradient','createRadialGradient'].includes(p)?()=>({addColorStop(){}}):()=>{}},set(){return true}});
 const elements=new Map();
-const $=s=>{if(!elements.has(s))elements.set(s,{innerHTML:'',textContent:'',value:'',focus(){},setAttribute(){},getContext:()=>canvas,width:840,height:440});return elements.get(s)};
+const $=s=>{if(!elements.has(s))elements.set(s,{innerHTML:'',textContent:'',value:'',focus(){},setAttribute(){},getContext:()=>canvas,addEventListener(){},width:840,height:440});return elements.get(s)};
 const storage=new Map();
 const context=vm.createContext({console,assert,performance,location:{hash:''},document:{body:{dataset:{}},querySelector:$,addEventListener(){}},localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},window:{scrollTo(){},addEventListener(){},confirm(){return true}},cancelAnimationFrame(){},requestAnimationFrame(){return 1},setInterval(){}});
 const checks=String.raw`
@@ -46,6 +46,14 @@ const checks=String.raw`
  route('school');action('issueVoucher');const voucher=state.prefs.vouchers[0];route('readiness');
  $('#voucher').value=voucher.code;action('redeem');assert.ok(voucher.used);action('redeem');assert.match(state.prefs.voucherMessage,/already/);
  route('court');action('verify:LC-CASE-02');action('revoke:LC-CASE-02');assert.equal(state.cases.find(c=>c.id==='LC-CASE-02').status,'Review requested');
+ route('visuals');assert.match($('#app').innerHTML,/data:image\/webp;base64,/);
+ action('sceneAnswer:1');assert.equal(state.history[0].score,'Safer choice');
+ action('scene:rain');action('sceneDrive');assert.equal(drive.region,'west');assert.equal(drive.weather,'rain');
+ drive.speed=12;keys.ArrowDown=true;clock=1000;loop(1033);const wet=drive.speed;route('visuals');
+ action('scene:night');action('sceneDrive');assert.equal(drive.weather,'night');assert.equal(drive.region,'south');
+ drive.speed=12;keys.ArrowDown=true;clock=1000;loop(1033);assert.ok(wet>drive.speed);
+ assert.ok(trafficAt({...drive,elapsed:12},areas.south)<areas.south.traffic);
+ console.log('Passed embedded visual, hazard decision, wet-road braking, night mode and moving traffic checks.');
  console.log('Passed showcase, mock flags, teaching lab, retention, voucher, court revocation and recovery checks.');
  console.log('Passed 11 navigation surfaces, guest quiz and mock, collision outcome, fleet completion, synthetic court verification, campaign, authoring, fallback and thirty-prompt coverage.');
 `;
