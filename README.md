@@ -20,7 +20,9 @@ Open `index.html#showcase` to find the main walkthroughs. The Safety Lab covers 
 - **Voice & settings** → choose the Saint Lucia, Caribbean reef, rainforest, or high-contrast theme.
 - **Demo data & reset** → reload samples, clear local records, or download the clean configuration manifest for Lovable.
 
-The sample drives are constructed training courses. Use the map and government links to view real geography and licensing information. Workspaces and transactions are fictional and browser-local. The prototype does not connect to live partner, payment, court, or AI systems. Use only fictional names and references.
+The road atlas embeds three Saint Lucia driving alignments derived from OpenStreetMap via OSRM. It highlights a short playable portion of each route and shows the full route with a linked directions option. Select **Load street map** to view the route on the interactive basemap. The same polylines can be inspected without the basemap, and the simulator includes a route position marker. Mapped road alignment shapes the playable segment. Geometry is simplified for the renderer and hazards, traffic, gradients and scenery are simulated. The routes are training selections only. Consult the Transport Division link for appointment and exam information.
+
+Road geometry and street names © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), routed with [OSRM](https://project-osrm.org/). Workspaces and transactions are fictional and browser-local. The prototype does not connect to live partner, payment, court, or AI systems. Use only fictional names and references.
 
 ## Updates
 
