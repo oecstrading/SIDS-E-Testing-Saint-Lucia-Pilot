@@ -2,6 +2,10 @@
 
 A standalone road-safety and driver-education demonstration from OECS Trading. Open `index.html` directly in a browser or serve the repository root as a static site. The street-map embeds need internet access.
 
+## Checkout and backend demonstration
+
+Open `index.html#checkout` for a practice pass, refresher course or fleet seats. Simulation buttons show payment success, decline, cancellation, duplicate provider delivery and refund. A completed sample order grants access to the selected practice or fleet enrolment. Refunds revoke its demo access and any allocated seats. The **Backend demonstration** at `index.html#backend` shows the intended role-scoped workspaces, ledger and disconnected submission retry. No live orders, credentials or card information are collected.
+
 ## Welcome chooser
 
 Opening the site with no section selected shows **Where would you like to go?** Choose one of ten audience destinations, or use optional browser voice recognition where available. **Choose destination** in the header brings the menu back. Direct links to an exercise or workspace open that section. The demo remembers the most recently selected audience on the device and offers a return shortcut.
