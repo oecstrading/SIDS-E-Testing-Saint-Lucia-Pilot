@@ -2,6 +2,12 @@
 
 A standalone road-safety and driver-education demonstration from OECS Trading. Open `index.html` directly in a browser or serve the repository root as a static site. The street-map embeds need internet access.
 
+## Welcome chooser
+
+Opening the site with no section selected shows **Where would you like to go?** Choose one of ten audience destinations, or use optional browser voice recognition where available. **Choose destination** in the header brings the menu back. Direct links to an exercise or workspace open that section. The demo remembers the most recently selected audience on the device and offers a return shortcut.
+
+The **Prompts 1–30 coverage** screen links to each prototype workflow and names the production integration or review that remains.
+
 ## Visual simulation gallery
 
 Open `index.html#visuals` for four interactive exercises: a crossing obscured by a minibus, a wet bend, a night-time roadside hazard, and a phone notification near a crossing. Choose a response, read the feedback, then select **Drive this scene** to start the corresponding route segment. Wet weather changes the demonstration braking response, and the simulator animates a pedestrian and oncoming traffic. The crossing illustration is embedded in the HTML for use without an asset download. The illustrations, route geometry and physics are instructional approximations.
