@@ -25,7 +25,7 @@ body[data-theme="contrast"]{--nav:#142336;--ink:#131b25;--muted:#354352;--paper:
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tabs={home:'Home',learner:'Learner Drivers',licensed:'Licensed Drivers',family:'Families & Road Safety',school:'Driving Schools & Instructors',fleet:'Fleet & Professional Drivers',insurance:'Insurance Companies',ministry:'Transport Ministries',court:'Courts & Probation',advocacy:'Road Safety Organisations',admin:'Platform Administration'};
 let sceneChoice='crossing',sceneDecision=null;
-const paths=['welcome','home','learner','licensed','family','school','fleet','insurance','ministry','court','advocacy','admin','settings','study','test','results','map','drive','review','branch','progress','matrix','sandbox','showcase','clinic','readiness','impact','operations','visuals'];
+const paths=['welcome','home','learner','licensed','family','school','fleet','insurance','ministry','court','advocacy','admin','settings','study','test','results','map','drive','review','branch','progress','matrix','sandbox','showcase','clinic','readiness','impact','operations','visuals','checkout','backend'];
 const key='sids-saint-lucia-demo-v2';
 function demoState(seeded=true){
  const d={market:'LC',region:'north',theme:'flag',voice:false,lang:'en',offline:false,ai:true,history:[],assign:[],cases:[],campaign:[],logs:[],drafts:[],billing:[],events:[],follow:[],prefs:{},quiz:null,seeded};
@@ -89,7 +89,7 @@ let page='home', flash=0, quizResult=null, activeBranch='alcohol', branchAnswer=
 function nav(){let h='';for(const [i,[k,v]] of Object.entries(tabs).entries()){if([0,4,9].includes(i))h+='<div class="nav-label">'+['Learn','For organisations','Operations'][i===0?0:i===4?1:2]+'</div>';h+='<button class="nav" data-go="'+k+'" '+(k===page?'aria-current="page"':'')+'>'+v+'</button>'}$('#nav').innerHTML=h}
 function route(p,focus=true){if(!paths.includes(p))p='welcome';if(p!==page){if(page==='branch')delete state.prefs.retentionStage;if(page==='drive'){cancelAnimationFrame(anim);keys={};if(drive&&!drive.done){state.prefs.drive={id:drive.id,region:drive.region,z:drive.z,x:drive.x,speed:0,distance:drive.distance,seen:drive.seen,trace:drive.trace,weather:drive.weather,elapsed:drive.elapsed,phone:drive.phone,park:drive.park,context:{assignment:assignmentId,referral:caseId}};save()}}if('speechSynthesis'in window)speechSynthesis.cancel();page=p}if(location.hash.slice(1)!==p)location.hash=p;render();if(focus){$('#app').focus();window.scrollTo(0,0)}}
 function render(){
- document.body.dataset.theme=state.theme;nav();$('#trail').textContent=tabs[page]||({welcome:'Welcome',map:'Find a route',drive:'Drive the Route',test:'Practice test',results:'Practice result',review:'What Happens Next?',settings:'Voice & settings',matrix:'Prototype coverage',showcase:'Partner demonstration',clinic:'Safety lab',readiness:'Driver development plan',impact:'Campaign reports',operations:'Operations centre',visuals:'Visual simulation gallery',sandbox:'Demo data & reset',branch:'Safety challenge',study:'Study guide',progress:'My progress'}[page]);
+ document.body.dataset.theme=state.theme;nav();$('#trail').textContent=tabs[page]||({welcome:'Welcome',map:'Find a route',drive:'Drive the Route',test:'Practice test',results:'Practice result',review:'What Happens Next?',settings:'Voice & settings',matrix:'Prototype coverage',showcase:'Partner demonstration',clinic:'Safety lab',readiness:'Driver development plan',impact:'Campaign reports',operations:'Operations centre',visuals:'Visual simulation gallery',checkout:'Demo checkout',backend:'Backend demonstration',sandbox:'Demo data & reset',branch:'Safety challenge',study:'Study guide',progress:'My progress'}[page]);
  let h='';
  switch(page){
  case 'welcome':h=welcomeView();break;
@@ -97,7 +97,7 @@ function render(){
  case 'learner':h=heading('Learner Drivers','Choose your jurisdiction and find the practice that fits your next step.')+'<div class="box">'+marketField()+'</div>';
  if(state.market==='LC')h+='<h2>Saint Lucia private-car practice</h2><div class="grid">'+card('Quick Practice','10 sample questions · immediate feedback · no account required',act('Start free practice','quick',true))+card('Timed Mock','10 sample questions · 5-minute prototype timer · feedback after submission',act('Start timed mock','mock'))+card('Study & flashcards','Learn road signs, following distance, hazards, and safer decisions.',go('Explore study topics','study'))+card('Drive the Route','Preview the demo route, then practise in the driving simulator.',go('Find a route','map'))+'</div>';
  else h+=note(esc(markets[state.market][0])+' is planned. A local content pack and practical centre review are needed before tests become available.')+act('Switch to Saint Lucia sample','switchLC');
- h+='<div class="row">'+(state.quiz?act('Continue saved test','resumeQuiz'):'')+go('My progress','progress')+go('Readiness plan','readiness')+'</div>';break;
+ h+='<div class="row">'+(state.quiz?act('Continue saved test','resumeQuiz'):'')+go('My progress','progress')+go('Readiness plan','readiness')+act('Try a practice pass purchase','product:pass')+'</div>';break;
  case 'study':{const q=qs[flash];h=heading('Study & flashcards','Read the topic, reveal the explanation, then try a related question.')+'<div class="box"><span class="tag">'+q[0]+'</span><h2>'+q[1]+'</h2><details><summary>Reveal answer</summary><p><strong>'+q[2][q[3]]+'</strong>. '+q[4]+'</p></details><div class="row">'+act('Read aloud','readFlash')+act('Next flashcard','flash')+act('Practise this topic','topic',true)+'</div></div>';break}
  case 'test':h=testView();break;
  case 'results':h=resultView();break;
@@ -109,12 +109,14 @@ function render(){
  case 'impact':h=impactView();break;
  case 'operations':h=operationsView();break;
  case 'visuals':h=visualsView();break;
+ case 'checkout':h=checkoutView();break;
+ case 'backend':h=backendView();break;
  case 'drive':h=driveView();break;
  case 'review':h=reviewView();break;
  case 'branch':h=branchView();break;
  case 'progress':h=heading('My progress','Review attempts saved on this device and choose what to practise next.')+(state.history.length?list(state.history.map(r=>[r.type,r.score,markets[r.market]?.[0]||r.market,r.date]),['Activity','Result','Country','Date']):note('Complete a practice activity to start your learning record.'))+'<div class="grid section">'+card('Next practice','Repeat a weak topic on a fresh question or route.',go('Find a practice test','learner'))+card('Safety follow-up','Choose an exercise now. It will appear here on this device.',act('Save a follow-up exercise','follow'))+card('Resumable attempts','Continue where you left off.',(state.quiz?act('Resume theory','resumeQuiz'):'')+' '+(state.prefs.drive?act('Resume drive','resumeDrive'):'<p class="muted">No saved drive</p>'))+'</div>'+ (state.follow.length?note('Follow-up saved: '+esc(state.follow.at(-1))+' '+go('Start refresher','licensed')):'');break;
  case 'settings':h=heading('Voice & settings','Choose a theme, set spoken guidance, or test a low-connectivity session.')+'<div class="box"><label>Island colour scheme <select id="theme">'+options({flag:'Saint Lucia flag',ocean:'Caribbean reef',forest:'Rainforest',contrast:'High contrast'},state.theme)+'</select></label><label><input id="voice" type="checkbox" '+(state.voice?'checked':'')+'> Speak questions and driving directions</label><label>Speech language <select id="language">'+options({'en':'English','fr':'French device voice'},state.lang)+'</select></label><p class="muted">Local Kwéyòl audio requires reviewed recordings. Spoken commands depend on your browser and may use its online speech service.</p><div class="row">'+act('Test spoken instructions','testVoice')+act('Enable a voice command','listen')+'</div><div id="voiceStatus" role="status"></div><label><input id="offline" type="checkbox" '+(state.offline?'checked':'')+'> Simulate low-data mode</label><label><input id="ai" type="checkbox" '+(state.ai?'checked':'')+'> Show automated coaching style</label>'+note('The HTML opens locally. The switches simulate fallback paths. This prototype uses on-device rules for feedback and makes no AI calls.')+'</div>';break;
- case 'licensed':h=heading('Licensed Drivers','Refresh your skills and practise decisions you face on real trips.')+'<div class="row">'+go('Visual simulations','visuals',true)+' '+go('Open the Safety Lab','clinic')+go('Personal development plan','readiness')+'</div>'+'<div class="grid">'+card('Safe Decision Lab','Compare two runs with different approach speeds.',act('Drive the bend','drive:bend',true))+card('Phone Distraction','Try a simulated message during a drive and compare the outcome.',act('Try the phone challenge','drive:phone'))+card('Fit to Drive?','Decide before taking the keys.',branchButtons(['alcohol','cannabis','medicine','fatigue']))+card('Vehicle Safety','Inspect the vehicle and respond to a defect.',act('Open walkaround scenario','branch:vehicle'))+card('After an incident','Practise giving a clear location in a simulated call.',act('Try emergency scenario','branch:emergency'))+card('Refresher plan','Take a short refresher and save a next exercise.',act('Start refresher assessment','quick')+' '+go('My progress','progress'))+'</div>';break;
+ case 'licensed':h=heading('Licensed Drivers','Refresh your skills and practise decisions you face on real trips.')+'<div class="row">'+go('Visual simulations','visuals',true)+' '+go('Open the Safety Lab','clinic')+' '+act('Try a refresher purchase','product:refresher')+go('Personal development plan','readiness')+'</div>'+'<div class="grid">'+card('Safe Decision Lab','Compare two runs with different approach speeds.',act('Drive the bend','drive:bend',true))+card('Phone Distraction','Try a simulated message during a drive and compare the outcome.',act('Try the phone challenge','drive:phone'))+card('Fit to Drive?','Decide before taking the keys.',branchButtons(['alcohol','cannabis','medicine','fatigue']))+card('Vehicle Safety','Inspect the vehicle and respond to a defect.',act('Open walkaround scenario','branch:vehicle'))+card('After an incident','Practise giving a clear location in a simulated call.',act('Try emergency scenario','branch:emergency'))+card('Refresher plan','Take a short refresher and save a next exercise.',act('Start refresher assessment','quick')+' '+go('My progress','progress'))+'</div>';break;
  case 'family':h=heading('Families & Road Safety','Practise speaking up and plan how everyone gets home safely.')+'<div class="grid">'+card('Speak Up','Practise as a passenger when a driver reaches for a phone.',act('Try the passenger challenge','branch:passenger',true))+card('Safe Ride','Make the decision before the vehicle moves.',branchButtons(['alcohol','cannabis','fatigue']))+card('Your safe-ride plan','Write a personal reminder saved only on this device.','<label for="ride">Plan</label><textarea id="ride" placeholder="How will I get home?">'+esc(state.prefs.ride||'')+'</textarea>'+act('Save plan','ride'))+'</div>';break;
  case 'school':h=partnerView('school');break;case 'fleet':h=partnerView('fleet');break;case 'insurance':h=partnerView('insurance');break;case 'ministry':h=partnerView('ministry');break;case 'advocacy':h=partnerView('advocacy');break;
  case 'court':h=courtView();break;case 'admin':h=adminView();break;case 'matrix':h=matrixView();break;
@@ -149,7 +151,7 @@ function welcomeView(){
  (audience[recent]?'<div class="row">'+act('Return to '+tabs[recent],'openAudience:'+recent,true)+'</div>':'')+
  '<h2>For individuals</h2>'+destinationCards(['learner','licensed','family'])+
  '<h2>For schools, businesses and public organisations</h2>'+destinationCards(['school','fleet','insurance','ministry','court','advocacy','admin'])+
- '<div class="entry-tools"><div class="row">'+act('Say where you want to go','voiceDestination')+go('Browse the platform','home')+go('Open the road atlas','map')+'</div><p id="destinationStatus" role="status"></p></div></section>';
+ '<div class="entry-tools"><div class="row">'+act('Say where you want to go','voiceDestination')+go('Browse the platform','home')+go('Open the road atlas','map')+go('Try a demo checkout','checkout')+'</div><p id="destinationStatus" role="status"></p></div></section>';
 }
 function matchAudience(text){
  const q=String(text).toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/ +/g,' ').trim();
@@ -262,7 +264,7 @@ function partnerView(role){
  const complete=items.filter(x=>x.status==='Completed').length;
  h=h.replace('<div class="grid">',metrics([['Assignments',items.length],['Awaiting completion',items.length-complete],['Completed',complete],[role==='school'?'Lesson observations':'Demo orders',role==='school'?state.logs.length:state.billing.length]])+'<div class="grid section">');
  h+=card(title,'Create a local training assignment.','<label>Participant alias <input id="alias" maxlength="32" placeholder="Driver 01"></label><label>Course <select id="course">'+options({hazard:'Developing hazards',phone:'Phone distraction',fleet:'Professional driver',route:'Practical route'})+'</select></label>'+act('Create assignment','assign:'+role,true));
- h+=role==='school'?card('Supervised practice log','Record practice observed in a driving lesson.','<label>Observation <input id="observation" maxlength="90" placeholder="Practised larger following gaps"></label>'+act('Save observation','log')+state.logs.map(l=>'<p>'+esc(l)+'</p>').join('')):card('Fleet seat planning','Estimate training for a demonstration cohort at US$10 per seat.','<label>Seats <input type="number" id="seats" min="1" max="1000" value="10"></label>'+act('Calculate demo order','seats')+' '+act('Record demo purchase','purchase')+'<p id="quote"></p><p>'+state.billing.length+' local order(s)</p>');
+ h+=role==='school'?card('Supervised practice log','Record practice observed in a driving lesson.','<label>Observation <input id="observation" maxlength="90" placeholder="Practised larger following gaps"></label>'+act('Save observation','log')+state.logs.map(l=>'<p>'+esc(l)+'</p>').join('')):card('Fleet seat planning','Estimate training for a demonstration cohort at US$10 per seat.','<label>Seats <input type="number" id="seats" min="1" max="1000" value="10"></label>'+act('Calculate demo order','seats')+' '+act('Continue to demo checkout','purchase')+'<p id="quote"></p><p>'+state.billing.length+' local order(s)</p>');
  if(role==='school')h+=card('Demo vouchers','Issue a code and try redeeming it from the development plan.',act('Issue demo voucher','issueVoucher')+' '+go('Open redemption','readiness')+((state.prefs.vouchers||[]).length?list(state.prefs.vouchers.map(x=>[x.code,x.used?'Redeemed':'Available']),['Code','Status']):''));
  h+='</div><h2>Assignments</h2>'+(items.length?'<div class="grid">'+items.map(x=>card(esc(x.alias),esc(scenarios[x.course][0]+' · '+x.status),x.status==='Completed'?'<span class="tag">Demo completion verified</span>':act('Launch assigned exercise','assignment:'+x.id))).join('')+'</div>':note('Create an assignment to test this workflow.'));
  return h}
@@ -270,7 +272,7 @@ function partnerView(role){
  return h+card(title,'Set up a simulated campaign for your audience.','<label>Campaign title <input id="camp" maxlength="40" placeholder="Safe rides pilot"></label><label>Module <select id="module">'+options({phone:'One Message Can Wait',alcohol:'Fit to Drive?',passenger:'Speak Up'})+'</select></label>'+act('Create campaign','campaign:'+role,true))+card('Learning measures','Aggregate results from this local demo.','<div class="stats"><div class="stat"><strong>'+state.history.length+'</strong>Activity outcomes</div><div class="stat"><strong>'+state.campaign.filter(x=>x.role===role).length+'</strong>Campaigns</div></div><p>Practice results illustrate engagement and learning. Crash and claims effects require separate evaluation.</p>'+go('Open impact report','impact'))+'</div><h2>Campaigns</h2><div class="grid">'+state.campaign.filter(x=>x.role===role).map(x=>card(esc(x.title),x.module==='phone'?'Phone distraction':x.module==='alcohol'?'Safe ride':'Passenger intervention',act('Open challenge',(x.module==='phone'?'drive:':'branch:')+x.module))).join('')+'</div>';
 }
 function courtView(){return heading('Courts & Probation','Test assignment, completion evidence and human review with fictional cases.')+note('Synthetic workflow. No live court authorization, identity check or compliance determination.',true)+'<div class="box"><label>Fictional reference <input id="ref" maxlength="32" placeholder="DEMO-001"></label><label>Deadline <input type="date" id="due"></label>'+act('Create sample referral','referral',true)+'</div><h2>Referrals</h2>'+metrics([['Assigned',state.cases.filter(x=>x.status==='Assigned').length],['Evidence ready',state.cases.filter(x=>x.status==='Evidence ready').length],['Review requested',state.cases.filter(x=>x.status==='Review requested').length],['Verified',state.cases.filter(x=>x.status==='Verified').length]])+'<div class="grid section">'+state.cases.map(x=>card(esc(x.ref),esc(x.status+(x.due?' · due '+x.due:'')),(x.status==='Assigned'?act('Run assigned safety lesson','case:'+x.id):'')+(x.status==='Evidence ready'?act('Download sample evidence','evidence:'+x.id)+' '+act('Verify local evidence','verify:'+x.id)+' '+act('Refer for human review','dispute:'+x.id):'')+(x.status==='Review requested'?act('Resolve demo review','verify:'+x.id):'')+(x.status==='Verified'?'<p>Demo evidence reference: '+esc(x.id)+'</p>'+act('Download sample evidence','evidence:'+x.id)+' '+act('Revoke sample evidence','revoke:'+x.id):''))).join('')+'</div>'}
-function adminView(){return heading('Platform Administration','Inspect simulated authoring, recovery, and operational events.')+note('Prototype controls persist on this device. Production permissions, monitoring and automation require a backend.')+'<div class="grid">'+card('Scenario studio','Create a structured draft from a reviewed template.','<label>Title <input id="draft" maxlength="90" placeholder="Sample school crossing"></label><label>Template <select id="template">'+options(Object.fromEntries(Object.entries(scenarios).map(([k,v])=>[k,v[0]])))+'</select></label>'+act('Generate rules-based draft','draft',true))+card('Recovery drills','Test the fallback you would give a learner.',act('Simulate AI interruption','faultAI')+' '+act('Simulate weak connectivity','faultNet')+' '+act('Restore defaults','restore'))+card('Product coverage','Check where the 30 prompts are represented.',go('Open coverage matrix','matrix')+' '+go('Operations centre','operations'))+'</div><h2>Scenario drafts</h2><div class="grid">'+state.drafts.map((x,i)=>card(esc(x.title),esc(scenarios[x.template][0]+' · '+x.status),act('Preview draft','drive:'+x.template)+' '+(x.status==='Draft'?act('Approve demo','approve:'+i):''))).join('')+'</div><h2>Local activity log</h2>'+(state.events.length?list(state.events,['Time','Event']):note('Recovery and authoring events will appear here.'))}
+function adminView(){return heading('Platform Administration','Inspect simulated authoring, recovery, and operational events.')+note('Prototype controls persist on this device. Production permissions, monitoring and automation require a backend.')+'<div class="grid">'+card('Scenario studio','Create a structured draft from a reviewed template.','<label>Title <input id="draft" maxlength="90" placeholder="Sample school crossing"></label><label>Template <select id="template">'+options(Object.fromEntries(Object.entries(scenarios).map(([k,v])=>[k,v[0]])))+'</select></label>'+act('Generate rules-based draft','draft',true))+card('Recovery drills','Test the fallback you would give a learner.',act('Simulate AI interruption','faultAI')+' '+act('Simulate weak connectivity','faultNet')+' '+act('Restore defaults','restore'))+card('Product coverage','Check where the 30 prompts are represented.',go('Open coverage matrix','matrix')+' '+go('Operations centre','operations')+' '+go('Backend demonstration','backend'))+'</div><h2>Scenario drafts</h2><div class="grid">'+state.drafts.map((x,i)=>card(esc(x.title),esc(scenarios[x.template][0]+' · '+x.status),act('Preview draft','drive:'+x.template)+' '+(x.status==='Draft'?act('Approve demo','approve:'+i):''))).join('')+'</div><h2>Local activity log</h2>'+(state.events.length?list(state.events,['Time','Event']):note('Recovery and authoring events will appear here.'))}
 const trafficAt=(d,a)=>Math.max(0,a.traffic-(d.elapsed||0)*1.15);
 const curve=(z,a)=>{
  const id=Object.keys(areas).find(k=>areas[k]===a), profile=routes[id]?.profile;
@@ -380,9 +382,9 @@ const matrix=[
 ['17','Advanced roadcraft','licensed','Hazards and emergency call decisions'],
 ['18','Instructor practice logs','school','Assignments and supervisor observations'],
 ['19','Post-licence practice','licensed','Short refresher exercises'],
-['20','Public improvement','licensed','Self-directed practice pathway'],
+['20','Public improvement','checkout','Self-directed refresher with simulated checkout and course access'],
 ['21','Court referral','court','Synthetic assignment, evidence and review'],
-['22','Fleet academy','fleet','Training assignment and indicative quote'],
+['22','Fleet academy','fleet','Training assignments, seat quotes and simulated payment fulfilment'],
 ['23','Vehicle check','clinic','Interactive walkaround and driver-assistance exercises'],
 ['24','Decision lab','licensed','Saved first drive and comparison'],
 ['25','Local hazard library','ministry','Submit, preview and approve a demo draft'],
@@ -443,7 +445,7 @@ function showcaseView(){
  card('Train safer decisions','Spot hazards in illustrated scenes, then try matching challenges on the road.',go('Visual simulations','visuals',true)+' '+go('Safety Lab','clinic'))+
  card('Run a training programme','Assign a real demo exercise and verify completion using sample records.',go('Driving school','school')+' '+go('Fleet dashboard','fleet'))+
  card('Measure what learners retain','Inspect campaign metrics, compare follow-up outcomes and see regional rollout readiness.',go('Campaign reports','impact'))+
- card('Review and operate','Explore a fictional referral, evidence, and automated recovery drills.',go('Referral desk','court')+' '+go('Operations centre','operations'))+
+ card('Review and operate','Explore a fictional referral, evidence, and automated recovery drills.',go('Referral desk','court')+' '+go('Operations centre','operations')+' '+go('Backend demonstration','backend'))+
  '</div>'+note('Each workflow uses local demo data. Live organisational access, payments, court submissions and AI infrastructure require production integration.');
 }
 function clinicView(){
@@ -516,6 +518,78 @@ function drawVisuals(){
  if(!canvas)return;
  paint(canvas,{id:v.drive,region:v.area,z:v.start,x:v.side,weather:v.weather,speed:8},false);
  if(photo){const fallback=()=>{photo.hidden=true;canvas.hidden=false};photo.addEventListener('error',fallback);if(photo.complete&&!photo.naturalWidth)fallback()}
+}
+const products={
+ pass:{name:'Learner practice pass',cents:1000,currency:'USD',group:'learner',description:'A sample entitlement that opens timed mock practice.'},
+ refresher:{name:'Driver improvement refresher',cents:2500,currency:'USD',group:'learner',description:'A sample entitlement that opens a safer-driving exercise.'},
+ fleet:{name:'Fleet training seat',cents:1000,currency:'USD',group:'fleet',description:'Each paid seat can enrol one fictional member of the fleet.'}
+};
+function backend(){
+ return state.prefs.backend??={product:'pass',qty:1,selection:null,orders:[],events:[],jobs:[],enrolments:[],profile:'signedOut',offline:false};
+}
+function money(cents,currency='USD'){return new Intl.NumberFormat('en-US',{style:'currency',currency}).format(cents/100)}
+function backendEvent(message){const b=backend();b.events.unshift([new Date().toISOString().slice(11,19),message]);b.events=b.events.slice(0,60);save()}
+function openCheckout(product,qty=1){
+ if(!products[product])return;
+ const b=backend();b.product=product;b.qty=product==='fleet'?Math.max(1,Math.min(1000,Math.floor(+qty||1))):1;b.selection=null;save();route('checkout');
+}
+function makeOrder(){
+ const b=backend(), p=products[b.product];
+ const order={id:'SIM-'+createId().toUpperCase(),product:b.product,quantity:b.qty,total:p.cents*b.qty,currency:p.currency,status:'Pending',created:new Date().toISOString(),eventKeys:[]};
+ b.orders.unshift(order);b.selection=order.id;
+ backendEvent('Checkout created: '+order.id);
+ return order;
+}
+function processDemoPayment(order,event){
+ if(!order)return;
+ const marker=order.id+':'+event;
+ if(order.eventKeys.includes(marker)){backendEvent('Duplicate payment event ignored: '+marker);return}
+ const next={paid:'Paid',declined:'Declined',refund:'Refunded',cancel:'Cancelled'}[event];
+ if(!next)return;
+ if(event==='refund'?order.status!=='Paid':order.status!=='Pending'){backendEvent('Out-of-order event ignored: '+marker);return}
+ order.eventKeys.push(marker);order.status=next;
+ if(event==='refund')for(const enrol of backend().enrolments)if(enrol.orderId===order.id)enrol.status='Revoked';
+ backendEvent('Simulated payment '+next.toLowerCase()+': '+order.id);
+}
+function checkoutView(){
+ const b=backend(), p=products[b.product], order=b.orders.find(o=>o.id===b.selection);
+ const catalog='<div class="grid">'+Object.entries(products).map(([id,x])=>card(esc(x.name),esc(x.description),act('Choose · '+money(x.cents,x.currency)+(id==='fleet'?' per seat':''),'product:'+id,b.product===id))).join('')+'</div>';
+ let flow='<h2>Review your demo order</h2><p><strong>'+esc(p.name)+'</strong> · '+b.qty+' × '+money(p.cents,p.currency)+' · <strong>'+money(p.cents*b.qty,p.currency)+'</strong></p>'+act('Create test checkout','createOrder',true);
+ if(order){
+  flow='<h2>Demo order '+esc(order.id)+'</h2>'+metrics([['Status',order.status],['Total',money(order.total,order.currency)],['Quantity',order.quantity]])+'<p class="muted">Provider events are simulated in this browser. No card details are requested.</p>';
+  if(order.status==='Pending')flow+='<div class="row">'+act('Simulate successful payment','pay:paid',true)+act('Simulate decline','pay:declined')+act('Cancel checkout','pay:cancel')+'</div>';
+  if(order.status==='Paid')flow+='<div class="row">'+act('Download demo receipt','receipt:'+order.id)+act('Replay success event','pay:paid')+act('Simulate refund','pay:refund')+act(order.product==='fleet'?'Allocate fleet seats':'Open purchased course','useOrder:'+order.id,true)+'</div>';
+  if(order.status==='Declined'||order.status==='Cancelled')flow+=act('Start a fresh payment attempt','createOrder',true);
+  if(order.status==='Refunded')flow+=note('The sample entitlement was withdrawn. Existing demo fleet enrolments on this order were revoked.');
+ }
+ return heading('Demo checkout','Walk through ordering, payment confirmation, fulfilment and refunds.')+note('Sandbox only. Use the buttons below to simulate provider responses. No money moves and no real payment information is collected.')+catalog+'<section class="box section">'+(b.product==='fleet'&&!order?'<label>Fleet seats <input id="demoSeats" type="number" min="1" max="1000" value="'+b.qty+'"></label>':'')+flow+'</section>'+(b.orders.length?'<details class="box section"><summary>Recent demo orders</summary><div class="row">'+b.orders.map(o=>act(esc(o.id+' · '+o.status),'selectOrder:'+o.id)).join('')+'</div></details>':'')+'<div class="row">'+go('Backend demonstration','backend')+go('Choose destination','welcome')+'</div>';
+}
+function backendView(){
+ const b=backend(), paid=b.orders.filter(o=>o.status==='Paid'), learner=paid.filter(o=>products[o.product].group==='learner'), fleet=paid.filter(o=>o.product==='fleet');
+ const access=b.profile==='signedOut'?note('The simulated workspace is locked. Choose a demo role to inspect the data that role would receive.'):'';
+ let workspace=access;
+ if(b.profile==='learner')workspace=learner.length?'<div class="grid">'+learner.map(o=>card(esc(products[o.product].name),esc(o.id),act('Open course','useOrder:'+o.id,true))).join('')+'</div>':note('No active personal courses. Open demo checkout and simulate a successful payment.');
+ if(b.profile==='fleet')workspace=fleet.length?'<div class="grid">'+fleet.map(o=>{
+  const taken=b.enrolments.filter(e=>e.orderId===o.id&&e.status==='Active').length;
+  return card(esc(o.id),taken+' of '+o.quantity+' seats assigned','<label>Fictional staff alias <input id="enrol-'+esc(o.id)+'" maxlength="32"></label>'+act('Allocate seat','enrol:'+o.id,true));
+ }).join('')+'</div>':note('No active fleet seat orders.');
+ if(b.profile==='fleet'&&b.enrolments.length)workspace+=list(b.enrolments.map(x=>[x.alias,x.orderId,x.status]),['Alias','Order','Seat status']);
+ if(b.profile==='operator')workspace='<h3>Payment event ledger</h3>'+(b.orders.length?list(b.orders.map(o=>[o.id,products[o.product].name,o.status,money(o.total,o.currency),o.eventKeys.length]),['Order','Product','Status','Amount','Unique events']):note('No events recorded.'));
+ return heading('Backend demonstration','See what happens behind sign-in, checkout, course access and synchronization.')+
+ note('The role switch and provider responses are browser-local simulations. They demonstrate the intended API behaviour and do not enforce access to a real account.')+
+ metrics([['Orders',b.orders.length],['Paid orders',paid.length],['Pending sync',b.jobs.filter(j=>j.status==='Queued').length],['Connection',b.offline?'Offline simulation':'Online simulation']])+
+ '<section class="box section"><h2>Account and permissions</h2><label>Switch demo role <select id="demoProfile">'+options({signedOut:'Signed out',learner:'Individual driver',fleet:'Fleet manager',operator:'Platform operator'},b.profile)+'</select></label>'+workspace+'</section>'+
+ '<div class="grid section">'+card('Checkout and fulfilment','Create paid, declined, cancelled and refunded orders and inspect the corresponding access.',go('Open demo checkout','checkout',true))+
+ card('Offline submissions','Record a fictional completion and simulate reconnection. Replaying a sync leaves the existing record alone.',act(b.offline?'Reconnect demo service':'Simulate disconnection','demoConnection')+' '+act('Record sample completion','demoJob')+' '+act('Sync queued records','demoSync')+(b.jobs.length?list(b.jobs.map(j=>[j.id,j.status]),['Attempt','Sync status']):''))+
+ card('Court and partner evidence','Inspect the separate fictional referral and reporting workflows.',go('Court referral desk','court')+' '+go('Partner campaign report','impact'))+
+ '</div><h2>Backend activity</h2>'+(b.events.length?list(b.events,['UTC','Local event']):note('Run a simulation to generate an audit entry.'));
+}
+function openEntitlement(id){
+ const b=backend(), order=b.orders.find(o=>o.id===id&&o.status==='Paid');
+ if(!order)return;
+ if(order.product==='fleet'){b.profile='fleet';save();route('backend');return}
+ if(order.product==='pass')startQuiz('mock');
+ else action('branch:passenger');
 }
 function createId(){return (globalThis.crypto?.randomUUID?.()||String(Date.now())+Math.random().toString(36).slice(2)).slice(0,12)}
 function value(id){return $('#'+id)?.value.trim()||''}
@@ -596,7 +670,24 @@ function action(raw){
  case 'assignment':{const item=state.assign.find(x=>x.id===v);if(item)startDrive(item.course,null,{assignment:v});break}
  case 'log':if(value('observation'))state.logs.unshift(value('observation'));save();render();break;
  case 'seats':{const seats=Math.max(1,Math.min(1000,Math.floor(Number(value('seats'))||1)));$('#quote').textContent=seats+' seats · US$'+(seats*10).toLocaleString()+' · no charge';break}
- case 'purchase':{const seats=Math.max(1,Math.min(1000,Math.floor(Number(value('seats'))||1)));state.billing.unshift({id:createId(),seats,total:seats*10});save();render();$('#quote').textContent='Demo order recorded for '+seats+' seats. No payment was collected.';break}
+ case 'purchase':openCheckout('fleet',value('seats'));break;
+ case 'product':openCheckout(v);break;
+ case 'createOrder':{const b=backend(), active=b.orders.find(o=>o.id===b.selection);if(active&&['Pending','Paid'].includes(active.status))break;if(b.product==='fleet'&&value('demoSeats'))b.qty=Math.max(1,Math.min(1000,Math.floor(+value('demoSeats')||1)));makeOrder();render();break}
+ case 'pay':{const b=backend();processDemoPayment(b.orders.find(o=>o.id===b.selection),v);render();break}
+ case 'selectOrder':{const b=backend(),o=b.orders.find(x=>x.id===v);if(o){b.selection=o.id;b.product=o.product;b.qty=o.quantity;save();route('checkout')}break}
+ case 'useOrder':openEntitlement(v);break;
+ case 'receipt':{const o=backend().orders.find(o=>o.id===v&&o.status==='Paid');if(o)downloadDemo('SIDS_Demo_Receipt_'+o.id+'.json',{simulation:true,order:o.id,product:products[o.product].name,quantity:o.quantity,amount:money(o.total,o.currency),status:o.status,date:o.created});break}
+ case 'enrol':{
+ const b=backend(), o=b.orders.find(x=>x.id===v&&x.status==='Paid'&&x.product==='fleet'),alias=o&&value('enrol-'+o.id);
+ if(b.profile!=='fleet'||!o||!alias)break;
+ const active=b.enrolments.filter(x=>x.orderId===o.id&&x.status==='Active');
+ if(active.length>=o.quantity)backendEvent('No unassigned seats on '+o.id);
+ else if(active.some(x=>x.alias.toLowerCase()===alias.toLowerCase()))backendEvent('Duplicate enrolment ignored on '+o.id);
+ else{b.enrolments.push({orderId:o.id,alias,status:'Active'});backendEvent('Seat assigned: '+o.id)}render();break}
+ case 'demoConnection':{const b=backend();b.offline=!b.offline;backendEvent(b.offline?'Service interruption simulated':'Demo service reconnected');render();break}
+ case 'demoJob':{const b=backend(),id='ATT-'+createId();b.jobs.unshift({id,status:b.offline?'Queued':'Synced'});backendEvent('Completion '+(b.offline?'queued locally: ':'recorded: ')+id);render();break}
+ case 'demoSync':{const b=backend();if(b.offline){backendEvent('Sync deferred while disconnected');render();break}const pending=b.jobs.filter(j=>j.status==='Queued');pending.forEach(j=>j.status='Synced');backendEvent(pending.length?pending.length+' queued record(s) synchronized':'No queued records; no duplicate created');render();break}
+ 
  case 'campaign':if(value('camp'))state.campaign.unshift({title:value('camp'),module:value('module'),role:v});save();render();break;
  case 'draft':if(value('draft')){state.drafts.unshift({title:value('draft'),template:value('template')||'hazard',status:'Draft'});eventLog('Scenario draft created');render()}break;
  case 'approve':if(state.drafts[n]){state.drafts[n].status='Demo approved';eventLog('Scenario demo approved');render()}break;
@@ -620,7 +711,7 @@ document.addEventListener('click',e=>{
  if(el.dataset.go)route(el.dataset.go);else action(el.dataset.act);
 });
 $('#mobile').onclick=()=>{const open=$('#sidebar').classList.toggle('open');$('#mobile').setAttribute('aria-expanded',String(open));if(open)$('#nav button').focus()};
-document.addEventListener('change',e=>{const t=e.target;if(t.dataset.lab){(state.prefs.inspection??={})[t.dataset.lab]=t.checked;save()}if(t.id==='market'&&markets[t.value]){state.market=t.value;save();render();$('#market').focus()}if(['voice','offline','ai'].includes(t.id)){state[t.id]=t.checked;save()}if(t.id==='language'){state.lang=t.value;save()}if(t.id==='theme'&&['flag','ocean','forest','contrast'].includes(t.value)){state.theme=t.value;document.body.dataset.theme=t.value;save()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='demoProfile'&&['signedOut','learner','fleet','operator'].includes(t.value)){backend().profile=t.value;save();render();$('#demoProfile').focus()}if(t.dataset.lab){(state.prefs.inspection??={})[t.dataset.lab]=t.checked;save()}if(t.id==='market'&&markets[t.value]){state.market=t.value;save();render();$('#market').focus()}if(['voice','offline','ai'].includes(t.id)){state[t.id]=t.checked;save()}if(t.id==='language'){state.lang=t.value;save()}if(t.id==='theme'&&['flag','ocean','forest','contrast'].includes(t.value)){state.theme=t.value;document.body.dataset.theme=t.value;save()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#sidebar').classList.contains('open')){$('#sidebar').classList.remove('open');$('#mobile').setAttribute('aria-expanded','false');$('#mobile').focus()}if(page==='drive'&&['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','r'].includes(e.key)){e.preventDefault();keys[e.key]=true}});
 document.addEventListener('keyup',e=>keys[e.key]=false);window.addEventListener('blur',()=>keys={});
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-key]');if(b){e.preventDefault();b.setPointerCapture(e.pointerId);keys[b.dataset.key]=true}});
