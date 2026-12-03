@@ -2,6 +2,10 @@
 
 A standalone road-safety and driver-education demonstration from OECS Trading. Open `index.html` directly in a browser or serve the repository root as a static site. The street-map embeds need internet access.
 
+## Visual simulation gallery
+
+Open `index.html#visuals` for four interactive exercises: a crossing obscured by a minibus, a wet bend, a night-time roadside hazard, and a phone notification near a crossing. Choose a response, read the feedback, then select **Drive this scene** to start the corresponding route segment. Wet weather changes the demonstration braking response, and the simulator animates a pedestrian and oncoming traffic. The crossing illustration is embedded in the HTML for use without an asset download. The illustrations, route geometry and physics are instructional approximations.
+
 ## Start with the partner demonstration
 
 Open `index.html#showcase` to find the main walkthroughs. The Safety Lab covers vehicle checks, driver-assistance limits, paired driving runs, passenger role-play and a downloadable low-data sample pack. The development plan includes theory topic results and two retention exercises. School staff can issue a fictional single-use voucher and redeem it from the development plan. Campaign reports export aggregate local counts. The operations centre exercises fallback and retry behaviour without contacting a production service.
