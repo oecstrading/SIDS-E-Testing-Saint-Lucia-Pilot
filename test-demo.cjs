@@ -53,7 +53,18 @@ const checks=String.raw`
  action('scene:night');action('sceneDrive');assert.equal(drive.weather,'night');assert.equal(drive.region,'south');
  drive.speed=12;keys.ArrowDown=true;clock=1000;loop(1033);assert.ok(wet>drive.speed);
  assert.ok(trafficAt({...drive,elapsed:12},areas.south)<areas.south.traffic);
- console.log('Passed embedded visual, hazard decision, wet-road braking, night mode and moving traffic checks.');
+ for(const [id,data] of Object.entries(routes)){
+ assert.ok(data.coordinates.length>100&&data.streets.length>2);
+ assert.ok(data.segment.length>4&&data.profile.length>=areas[id].length/10);
+ assert.equal(JSON.stringify(routePointAt(data.segment,0)),JSON.stringify(data.segment[0]));
+ assert.ok(routePointAt(data.segment,1).every((v,i)=>Math.abs(v-data.segment.at(-1)[i])<1e-8));
+ assert.match(routeShape(data,true),/drivePin/);
+}
+assert.match(routes.north.streets.join(' '),/John Compton Highway/);
+assert.match(routes.west.streets.join(' '),/Cul de Sac/);
+assert.match(routes.south.streets.join(' '),/Cedar Heights/);
+console.log('Passed three mapped route traces, training geometry and map position checks.');
+console.log('Passed embedded visual, hazard decision, wet-road braking, night mode and moving traffic checks.');
  console.log('Passed showcase, mock flags, teaching lab, retention, voucher, court revocation and recovery checks.');
  console.log('Passed 11 navigation surfaces, guest quiz and mock, collision outcome, fleet completion, synthetic court verification, campaign, authoring, fallback and thirty-prompt coverage.');
 `;
