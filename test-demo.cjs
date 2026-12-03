@@ -7,6 +7,17 @@ const storage=new Map();
 const context=vm.createContext({console,assert,performance,location:{hash:''},document:{body:{dataset:{}},querySelector:$,addEventListener(){}},localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},window:{scrollTo(){},addEventListener(){},confirm(){return true}},cancelAnimationFrame(){},requestAnimationFrame(){return 1},setInterval(){}});
 const checks=String.raw`
  assert.equal(($('#nav').innerHTML.match(/class="nav"/g)||[]).length,11);
+ assert.equal(page,'welcome');
+ assert.match($('#app').innerHTML,/Where would you like to go/);
+ assert.equal(($('#app').innerHTML.match(/class="destination [a-z]+"/g)||[]).length,10);
+ assert.equal(matchAudience('Take me to the driving schools and instructors'),'school');
+ assert.equal(matchAudience('I need a practice test'),'learner');
+ assert.equal(matchAudience('I am with probation'),'court');
+ assert.equal(matchAudience('unrecognised destination'),undefined);
+ for(const id of Object.keys(audience)){route('welcome');action('openAudience:'+id);assert.equal(page,id);assert.equal(state.prefs.audience,id)}
+ route('welcome');assert.match($('#app').innerHTML,/Return to Platform Administration/);
+ route('matrix');assert.ok(matrix.every(([n])=>productionNotes[n]));
+ console.log('Passed welcome chooser, ten destinations, voice phrase matching, return shortcut and production coverage.');
  route('learner');action('quick');
  for(let n=0;n<10;n++){action('answer:'+qs[n][3]);action('check');action('next')}
  action('submit');assert.match($('#app').innerHTML,/10 \/ 10/);
