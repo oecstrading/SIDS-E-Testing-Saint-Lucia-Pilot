@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIDS E-Testing | Saint Lucia Pilot</title>
+<style>
+:root{--nav:#102b2b;--ink:#163230;--muted:#506561;--paper:#f5f5ee;--white:#fff;--line:#d7e0d6;--accent:#d9fa84;--green:#2c6c55;--amber:#f8cd78}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:var(--paper);color:var(--ink)}button,select,input,textarea{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer}a{color:#145b47}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #bf6718;outline-offset:4px}.shell{display:grid;grid-template-columns:247px minmax(0,1fr);min-height:100vh}aside{background:var(--nav);color:white;padding:24px 14px;position:sticky;top:0;height:100vh;overflow:auto}.brand{padding:0 10px 18px;font-weight:800;font-size:22px;letter-spacing:-.04em;display:flex;gap:10px;align-items:center}.logo{background:var(--accent);color:var(--nav);border-radius:10px;padding:4px 9px}.nav-label{font-size:12px;color:#b9cbc1;margin:16px 10px 6px}.nav{display:block;width:100%;text-align:left;border:0;color:#e4eee7;background:none;padding:9px 11px;border-radius:8px;margin-bottom:2px;font-size:14px}.nav:hover,.nav[aria-current=page]{background:#284746}.nav[aria-current=page]{color:var(--accent);font-weight:750}.top{padding:13px clamp(16px,4vw,52px);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;align-items:center;background:#fafbf6}.top span{color:var(--muted);font-size:13px}.wrap{max-width:1300px;margin:auto;padding:26px clamp(15px,4vw,52px) 60px}.hero{display:grid;grid-template-columns:1.05fr 1fr;background:var(--nav);border-radius:19px;overflow:hidden;color:white;min-height:300px}.hero-copy{padding:clamp(23px,4vw,46px);align-self:center}.hero h1{font-size:clamp(31px,4.5vw,58px);line-height:1.02;letter-spacing:-.065em;margin:0 0 15px}.hero p{color:#e0ede4}.hero canvas{width:100%;height:100%;min-height:240px;object-fit:cover}.eyebrow{font-size:12px;color:var(--muted);font-weight:750;text-transform:uppercase;letter-spacing:.1em}.hero .eyebrow{color:var(--accent)}h1,h2,h3{line-height:1.15;letter-spacing:-.035em}h1{font-size:clamp(30px,4vw,43px)}h2{margin-top:28px}p{margin:8px 0 14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:14px}.card,.box{background:var(--white);border:1px solid var(--line);border-radius:13px;padding:18px}.card h3,.box h2{margin-top:2px}.card p,.muted{color:var(--muted)}.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:9px 0}.btn{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:9px 13px;background:white;color:var(--ink);font-weight:700;text-decoration:none}.btn:hover{filter:brightness(.95)}.primary{background:var(--accent);border-color:#b6d66a;color:#183023}.dark{background:var(--nav);color:white}.btn:disabled{opacity:.5;cursor:default}label{display:block;font-weight:700;margin:8px 0}select,input:not([type=checkbox]),textarea{max-width:100%;border:1px solid #9aada3;border-radius:7px;background:white;padding:8px;color:var(--ink)}textarea{width:100%}.note{border-left:4px solid var(--green);background:#edf5e8;padding:10px 13px;margin:12px 0}.warn{border-color:#a76724;background:#fff2dd}.tag{display:inline-block;background:#eaf1e6;border-radius:20px;padding:3px 9px;font-size:12px;font-weight:700}.choices{display:grid;gap:8px;margin:15px 0}.choices button{text-align:left}.chosen{outline:2px solid var(--green);background:#eaf5df}.correct{background:#e0f3ce}.wrong{background:#ffe9dd}.stats{display:flex;flex-wrap:wrap;gap:10px}.stat{background:#e9efe6;padding:8px 13px;border-radius:8px}.stat strong{display:block;font-size:21px}.race{display:block;width:100%;height:auto;background:#aecfca;border-radius:11px}.drivekeys{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:10px}.drivekeys button{touch-action:none;padding:10px 4px;font-size:14px}.map{background:#e8f0de;border-radius:10px;width:100%;height:auto}.bar{height:9px;background:#dde8dc;border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;background:#46795c}table{border-collapse:collapse;width:100%;background:white}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#e4eee1}summary{cursor:pointer;font-weight:750}.scroll{overflow:auto}.skip{position:absolute;left:-1000px}.skip:focus{left:4px;top:4px;z-index:30;background:white;padding:10px}#mobile{display:none}small{color:var(--muted)}.section{margin-top:18px}
+@media(max-width:860px){.shell{grid-template-columns:1fr}aside{display:none;position:fixed;z-index:10;width:min(270px,85vw);height:100dvh;box-shadow:0 0 0 100vmax #0005}aside.open{display:block}#mobile{display:inline-block}.hero{grid-template-columns:1fr}.hero canvas{min-height:160px;max-height:220px}.top{position:sticky;top:0;z-index:2}}
+body[data-theme="flag"]{--nav:#10314a;--ink:#153047;--muted:#495f70;--paper:#eff7fa;--white:#fff;--line:#c8dce7;--accent:#ffdb68;--green:#196483;--amber:#f7c85c}
+body[data-theme="ocean"]{--nav:#123c53;--ink:#173746;--muted:#48616d;--paper:#f1f8fa;--white:#fff;--line:#c4dde5;--accent:#9de8e0;--green:#187272}
+body[data-theme="forest"]{--nav:#183b32;--ink:#233e32;--muted:#4e6659;--paper:#f2f6ee;--white:#fff;--line:#cedbcc;--accent:#e0ed99;--green:#356f53}
+body[data-theme="contrast"]{--nav:#142336;--ink:#131b25;--muted:#354352;--paper:#f5f7fa;--white:#fff;--line:#8f9fb0;--accent:#ffdf55;--green:#124b73}
+.nav:hover,.nav[aria-current=page]{background:#ffffff22}.primary{border-color:var(--green)}.top{background:var(--white)}.tag{background:var(--paper)}.btn{min-height:40px}.row[hidden]{display:none}.map-frame{width:100%;height:390px;border:1px solid var(--line);border-radius:12px}.map-choices{display:grid;gap:8px;align-content:start}.map-choices .btn{text-align:left}.pilot-chip{background:#e4f0fa;color:#174168;border-radius:20px;padding:4px 9px}.flagmark{display:inline-block;width:34px;height:22px;flex:0 0 34px;border-radius:3px;background:#66c7ec;position:relative}.flagmark:before,.flagmark:after{position:absolute;content:"";width:100%;height:100%;inset:0}.flagmark:before{background:white;clip-path:polygon(50% 10%,26% 85%,74% 85%)}.flagmark:after{background:linear-gradient(#111 0 58%,#f6cf4d 58%);clip-path:polygon(50% 16%,30% 82%,70% 82%)}.reset-panel{border:1px solid var(--line);border-radius:10px;padding:13px;margin-top:16px;background:var(--white)}
+</style>
+</head>
+<body><a href="#app" class="skip">Skip to content</a>
+<div class="shell"><aside id="sidebar"><div class="brand"><span class="flagmark" aria-hidden="true"></span>SIDS E-Testing</div><nav id="nav" aria-label="Platform workspaces"></nav></aside>
+<div><header class="top"><button class="btn" id="mobile" aria-expanded="false" aria-controls="sidebar">Workspaces</button><span id="trail">Home</span><span class="pilot-chip">Saint Lucia pilot</span><button class="btn" data-go="settings">Voice &amp; settings</button></header><main class="wrap" id="app" tabindex="-1"></main></div></div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tabs={home:'Home',learner:'Learner Drivers',licensed:'Licensed Drivers',family:'Families & Road Safety',school:'Driving Schools & Instructors',fleet:'Fleet & Professional Drivers',insurance:'Insurance Companies',ministry:'Transport Ministries',court:'Courts & Probation',advocacy:'Road Safety Organisations',admin:'Platform Administration'};
+const paths=['home','learner','licensed','family','school','fleet','insurance','ministry','court','advocacy','admin','settings','study','test','results','map','drive','review','branch','progress','matrix','sandbox'];
+const key='sids-saint-lucia-demo-v2';
+function demoState(seeded=true){
+ const d={market:'LC',region:'north',theme:'flag',voice:false,lang:'en',offline:false,ai:true,history:[],assign:[],cases:[],campaign:[],logs:[],drafts:[],billing:[],events:[],follow:[],prefs:{},quiz:null,seeded};
+ if(!seeded)return d;
+ d.history=[{type:'Theory practice',score:'8 / 10',market:'LC',date:'Pilot day 1'},{type:'Safety decision: passenger',score:'Safer choice',market:'LC',date:'Pilot day 2'}];
+ d.assign=[
+ {id:'SCHOOL-01',role:'school',alias:'Demo learner A',course:'route',status:'Assigned'},
+ {id:'SCHOOL-02',role:'school',alias:'Demo learner B',course:'hazard',status:'Completed'},
+ {id:'FLEET-01',role:'fleet',alias:'Demo courier A',course:'fleet',status:'Assigned'},
+ {id:'FLEET-02',role:'fleet',alias:'Demo driver B',course:'phone',status:'Completed'}];
+ d.cases=[{id:'LC-CASE-01',ref:'SAMPLE-LC-001',due:'',status:'Assigned'},{id:'LC-CASE-02',ref:'SAMPLE-LC-002',due:'',status:'Evidence ready'},{id:'LC-CASE-03',ref:'SAMPLE-LC-003',due:'',status:'Review requested'}];
+ d.campaign=[{title:'Sample fleet distraction campaign',module:'phone',role:'insurance'},{title:'Sample safe-ride outreach',module:'alcohol',role:'advocacy'},{title:'Sample passenger intervention',module:'passenger',role:'advocacy'}];
+ d.logs=['Demo lesson: held a steady position when approaching a Castries-area crossing.'];
+ d.drafts=[{title:'Soufrière bend and visibility',template:'bend',status:'Draft'},{title:'Castries crossing awareness',template:'hazard',status:'Demo approved'}];
+ d.billing=[{id:'LC-ORDER-001',seats:12,total:120}];d.follow=['Crossing awareness refresher'];d.events=[['Demo seed','Sample operational alerts and workflow records loaded']];
+ d.prefs.ride='Arrange a sober ride before the event and save the pickup point.';
+ const items=Array.from({length:10},(_,i)=>i);
+ d.prefs.result={mode:'quick',items,answers:{0:0,1:1,2:2,3:0,4:1,5:2,6:2,7:1,8:0,9:0},missed:[6,8]};
+ d.prefs.lastDrive={id:'route',region:'north',z:178,x:-.47,speed:12,reason:'Crossing collision',trace:[{z:141,x:-.47},{z:151,x:-.47},{z:164,x:-.47},{z:178,x:-.47}]};
+ return d;
+}
+let state=demoState();
+try{const saved=JSON.parse(localStorage.getItem(key));if(saved&&typeof saved==='object')Object.assign(state,saved)}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(state));return true}catch{return false}}
+const markets={LC:['Saint Lucia','Caribbean','Pilot sample'],GD:['Grenada','OECS','Planned'],KN:['Saint Kitts and Nevis','OECS','Planned'],DM:['Dominica','OECS','Planned'],AG:['Antigua and Barbuda','OECS','Planned'],VC:['Saint Vincent and the Grenadines','OECS','Planned'],SC:['Seychelles','African SIDS','Planned'],MU:['Mauritius','African SIDS','Planned'],ZA:['South Africa','Africa','Planned'],GH:['Ghana','Africa','Planned'],KE:['Kenya','Africa','Planned'],FJ:['Fiji','Pacific SIDS','Planned']};
+const qs=[
+['Signs','What does a red octagonal STOP sign instruct you to do?',['Come to a complete stop','Sound the horn','Continue if traffic is light'],0,'Stop fully and check for other road users before proceeding.'],
+['Space','Why leave more room behind a vehicle when the road is wet?',['To prevent it from changing lanes','To allow more time and distance to stop','To see your own headlights'],1,'Extra space gives you more room to react and brake on a wet road.'],
+['Crossings','A pedestrian has stepped into the crossing ahead. What is the safe response?',['Wave them back','Drive behind them before they finish','Slow and stop to let them cross'],2,'Yield and wait for the pedestrian to clear your path.'],
+['Distraction','A message arrives while you are moving. What should you do?',['Leave it until safely parked','Read it at the next bend','Reply while steering with one hand'],0,'Keep attention on the road and deal with messages once safely parked.'],
+['Fitness','A friend who has been drinking is about to drive. What is the safest plan?',['Ask them to drive slowly','Arrange a sober ride and leave the car parked','Turn up the radio to help them focus'],1,'Choose another way home before the vehicle moves.'],
+['Bends','When should you reduce speed for a bend with a restricted view?',['After the bend','At the sharpest point','Before entering the bend'],2,'Slow early enough to stay in control and respond to an unseen hazard.'],
+['Vehicle','Before reversing, what should you do?',['Check all around and continue observing','Rely entirely on sensors','Reverse quickly to clear the area'],0,'Look for people and obstructions before and while reversing.'],
+['Fatigue','You are struggling to stay alert. What is the safer decision?',['Open the window and continue','Stop somewhere safe and arrange rest or another ride','Drive faster to finish sooner'],1,'Recognise fatigue and change the trip plan.'],
+['Pressure','A driver is following you too closely. What should you do?',['Brake sharply to warn them','Race ahead','Keep calm and increase space ahead where practical'],2,'More space ahead gives you room to slow progressively.'],
+['Judgment','You miss a turn. What is a safe next step?',['Continue and find a safe route back','Stop suddenly in the lane','Cross lanes abruptly'],0,'Continue safely and reroute when there is a suitable opportunity.']
+];
+const scenarios={route:['Practical road drive','Keep left, watch the bend and respond to a crossing.'],phone:['One Message Can Wait','Compare reaching for a simulated message with leaving it alone.'],bend:['Safe Decision Lab','Compare a faster approach with slowing before the bend.'],fleet:['Professional driver route','Check your vehicle and maintain room for unexpected events.'],hazard:['Developing hazard','Prepare for a crossing and an oncoming vehicle.']};
+const branches={
+ alcohol:['A friend who has been drinking wants to drive home.','Arrange a sober ride and leave the car parked.','Get in and urge them to drive slowly.','Planning transport before the car moves avoids the risky drive.'],
+ cannabis:['A driver says they have used cannabis but can still give you a lift.','Decline and arrange a sober ride.','Accept the lift because it is a short trip.','Choose a sober ride instead of testing how alert the driver feels.'],
+ medicine:['A new medicine label warns about drowsiness and driving.','Delay the trip and ask a pharmacist or prescriber if unsure.','Drive first to see how the medicine affects you.','Read the warnings and resolve uncertainty before taking the keys.'],
+ fatigue:['After a long shift, you are struggling to stay alert.','Stop somewhere safe and arrange rest or another ride.','Open a window and push on.','Change the travel plan before fatigue takes away more attention.'],
+ passenger:['The driver reaches for a phone as you approach a crossing.','Offer to handle the message and ask them to keep watching the road.','Wait until after the crossing to say anything.','A calm, immediate intervention helps keep attention on the road.'],
+ vehicle:['During the walkaround, you notice an obviously damaged tyre.','Keep the vehicle parked and arrange a check.','Trust the warning system and drive.','Address a visible fault before relying on the vehicle.'],
+ emergency:['After an incident, an emergency operator asks where you are.','Give the road or nearest landmark and follow the operator’s instructions.','Guess the location and hang up.','Give a clear location and stay available for instructions.']
+};
+function btn(label,action,primary=false){return '<button class="btn '+(primary?'primary':'')+'" '+action+'>'+label+'</button>'}
+const go=(label,id,primary)=>btn(label,'data-go="'+id+'"',primary);
+const act=(label,id,primary)=>btn(label,'data-act="'+id+'"',primary);
+const card=(title,desc,body)=>'<article class="card"><h3>'+title+'</h3><p>'+desc+'</p>'+body+'</article>';
+const note=(s,w=false)=>'<div class="note '+(w?'warn':'')+'">'+s+'</div>';
+const options=(o,selected)=>Object.entries(o).map(([v,l])=>'<option value="'+esc(v)+'" '+(selected===v?'selected':'')+'>'+esc(l)+'</option>').join('');
+const heading=(title,desc)=>'<h1>'+title+'</h1><p class="muted">'+desc+'</p>';
+const list=(rows,headers)=>'<div class="scroll"><table><thead><tr>'+headers.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+function marketField(){return '<label>Country or territory <select id="market">'+options(Object.fromEntries(Object.entries(markets).map(([k,v])=>[k,v[0]+' · '+v[2]])),state.market)+'</select></label><p>Licence class <strong>Private car</strong></p>'}
+function eventLog(message){state.events.unshift([new Date().toLocaleTimeString(),message]);state.events=state.events.slice(0,60);save()}
+function speak(s,force=false){if((state.voice||force)&&'speechSynthesis'in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang=state.lang;u.rate=.92;speechSynthesis.speak(u)}}
+function remember(type,score){const item={type,score,date:new Date().toLocaleDateString(),market:state.market};state.history.unshift(item);save();return item}
+let page='home', flash=0, quizResult=null, activeBranch='alcohol', branchAnswer=null, branchOffset=0, drive=null,lastDrive=null,baseline=null,keys={},anim=0,clock=0;
+function nav(){let h='';for(const [i,[k,v]] of Object.entries(tabs).entries()){if([0,4,9].includes(i))h+='<div class="nav-label">'+['Learn','For organisations','Operations'][i===0?0:i===4?1:2]+'</div>';h+='<button class="nav" data-go="'+k+'" '+(k===page?'aria-current="page"':'')+'>'+v+'</button>'}$('#nav').innerHTML=h}
+function route(p,focus=true){if(!paths.includes(p))p='home';if(p!==page){if(page==='drive'){cancelAnimationFrame(anim);keys={};if(drive&&!drive.done){state.prefs.drive={id:drive.id,region:drive.region,z:drive.z,x:drive.x,speed:0,distance:drive.distance,seen:drive.seen,trace:drive.trace,phone:drive.phone,park:drive.park,context:{assignment:assignmentId,referral:caseId}};save()}}if('speechSynthesis'in window)speechSynthesis.cancel();page=p}if(location.hash.slice(1)!==p)location.hash=p;render();if(focus){$('#app').focus();window.scrollTo(0,0)}}
+function render(){
+ document.body.dataset.theme=state.theme;nav();$('#trail').textContent=tabs[page]||({map:'Find a route',drive:'Drive the Route',test:'Practice test',results:'Practice result',review:'What Happens Next?',settings:'Voice & settings',matrix:'Prototype coverage',sandbox:'Demo data & reset',branch:'Safety challenge',study:'Study guide',progress:'My progress'}[page]);
+ let h='';
+ switch(page){
+ case 'home':h='<section class="hero"><div class="hero-copy"><p class="eyebrow">Caribbean road safety learning</p><h1>Prepare for your test.<br>Build safer habits.</h1><p>Study local road rules, make decisions behind the wheel, and practise safer choices at your own pace.</p><div class="row">'+go('Find a practice test','learner',true)+go('Open Saint Lucia road atlas','map')+'</div></div><canvas id="heroRoad" width="640" height="410" role="img" aria-label="Illustrated island road with mountains and a vehicle ahead"></canvas></section><h2>Choose your starting point</h2><div class="grid">'+card('Prepare for a licence','Study, take a guest practice test, or practise on a simulated road.',go('Learner drivers','learner'))+card('Improve your driving','Practise phone-free driving, hazard awareness, and safe trips.',go('Licensed drivers','licensed'))+card('Train your drivers','Assign scenario-based refresher training and verify completion.',go('Fleet workspace','fleet'))+'</div>'+note('Standalone prototype. Training content, maps, referrals and payments are demonstrations. No official records or payments are transmitted.')+'<div class="row">'+go('My progress','progress')+go('Prompts 1–30 coverage','matrix')+go('Demo data & reset','sandbox')+'</div>';break;
+ case 'learner':h=heading('Learner Drivers','Choose your jurisdiction and find the practice that fits your next step.')+'<div class="box">'+marketField()+'</div>';
+ if(state.market==='LC')h+='<h2>Saint Lucia private-car practice</h2><div class="grid">'+card('Quick Practice','10 sample questions · immediate feedback · no account required',act('Start free practice','quick',true))+card('Timed Mock','10 sample questions · 5-minute prototype timer · feedback after submission',act('Start timed mock','mock'))+card('Study & flashcards','Learn road signs, following distance, hazards, and safer decisions.',go('Explore study topics','study'))+card('Drive the Route','Preview the demo route, then practise in the driving simulator.',go('Find a route','map'))+'</div>';
+ else h+=note(esc(markets[state.market][0])+' is planned. A local content pack and practical centre review are needed before tests become available.')+act('Switch to Saint Lucia sample','switchLC');
+ h+='<div class="row">'+(state.quiz?act('Continue saved test','resumeQuiz'):'')+go('My progress','progress')+'</div>';break;
+ case 'study':{const q=qs[flash];h=heading('Study & flashcards','Read the topic, reveal the explanation, then try a related question.')+'<div class="box"><span class="tag">'+q[0]+'</span><h2>'+q[1]+'</h2><details><summary>Reveal answer</summary><p><strong>'+q[2][q[3]]+'</strong>. '+q[4]+'</p></details><div class="row">'+act('Read aloud','readFlash')+act('Next flashcard','flash')+act('Practise this topic','topic',true)+'</div></div>';break}
+ case 'test':h=testView();break;
+ case 'results':h=resultView();break;
+ case 'map':h=mapView();break;
+ case 'sandbox':h=sandboxView();break;
+ case 'drive':h=driveView();break;
+ case 'review':h=reviewView();break;
+ case 'branch':h=branchView();break;
+ case 'progress':h=heading('My progress','Review attempts saved on this device and choose what to practise next.')+(state.history.length?list(state.history.map(r=>[r.type,r.score,markets[r.market]?.[0]||r.market,r.date]),['Activity','Result','Country','Date']):note('Complete a practice activity to start your learning record.'))+'<div class="grid section">'+card('Next practice','Repeat a weak topic on a fresh question or route.',go('Find a practice test','learner'))+card('Safety follow-up','Choose an exercise now. It will appear here on this device.',act('Save a follow-up exercise','follow'))+card('Resumable attempts','Continue where you left off.',(state.quiz?act('Resume theory','resumeQuiz'):'')+' '+(state.prefs.drive?act('Resume drive','resumeDrive'):'<p class="muted">No saved drive</p>'))+'</div>'+ (state.follow.length?note('Follow-up saved: '+esc(state.follow.at(-1))+' '+go('Start refresher','licensed')):'');break;
+ case 'settings':h=heading('Voice & settings','Choose a theme, set spoken guidance, or test a low-connectivity session.')+'<div class="box"><label>Island colour scheme <select id="theme">'+options({flag:'Saint Lucia flag',ocean:'Caribbean reef',forest:'Rainforest',contrast:'High contrast'},state.theme)+'</select></label><label><input id="voice" type="checkbox" '+(state.voice?'checked':'')+'> Speak questions and driving directions</label><label>Speech language <select id="language">'+options({'en':'English','fr':'French device voice'},state.lang)+'</select></label><p class="muted">Local Kwéyòl audio requires reviewed recordings. Spoken commands depend on your browser and may use its online speech service.</p><div class="row">'+act('Test spoken instructions','testVoice')+act('Enable a voice command','listen')+'</div><div id="voiceStatus" role="status"></div><label><input id="offline" type="checkbox" '+(state.offline?'checked':'')+'> Simulate low-data mode</label><label><input id="ai" type="checkbox" '+(state.ai?'checked':'')+'> Show automated coaching style</label>'+note('The HTML opens locally. The switches simulate fallback paths. This prototype uses on-device rules for feedback and makes no AI calls.')+'</div>';break;
+ case 'licensed':h=heading('Licensed Drivers','Refresh your skills and practise decisions you face on real trips.')+'<div class="grid">'+card('Safe Decision Lab','Compare two runs with different approach speeds.',act('Drive the bend','drive:bend',true))+card('Phone Distraction','Try a simulated message during a drive and compare the outcome.',act('Try the phone challenge','drive:phone'))+card('Fit to Drive?','Decide before taking the keys.',branchButtons(['alcohol','cannabis','medicine','fatigue']))+card('Vehicle Safety','Inspect the vehicle and respond to a defect.',act('Open walkaround scenario','branch:vehicle'))+card('After an incident','Practise giving a clear location in a simulated call.',act('Try emergency scenario','branch:emergency'))+card('Refresher plan','Take a short refresher and save a next exercise.',act('Start refresher assessment','quick')+' '+go('My progress','progress'))+'</div>';break;
+ case 'family':h=heading('Families & Road Safety','Practise speaking up and plan how everyone gets home safely.')+'<div class="grid">'+card('Speak Up','Practise as a passenger when a driver reaches for a phone.',act('Try the passenger challenge','branch:passenger',true))+card('Safe Ride','Make the decision before the vehicle moves.',branchButtons(['alcohol','cannabis','fatigue']))+card('Your safe-ride plan','Write a personal reminder saved only on this device.','<label for="ride">Plan</label><textarea id="ride" placeholder="How will I get home?">'+esc(state.prefs.ride||'')+'</textarea>'+act('Save plan','ride'))+'</div>';break;
+ case 'school':h=partnerView('school');break;case 'fleet':h=partnerView('fleet');break;case 'insurance':h=partnerView('insurance');break;case 'ministry':h=partnerView('ministry');break;case 'advocacy':h=partnerView('advocacy');break;
+ case 'court':h=courtView();break;case 'admin':h=adminView();break;case 'matrix':h=matrixView();break;
+ }
+ $('#app').innerHTML=h;
+ if(page==='home')paint($('#heroRoad'),{z:180,x:-.12,id:'route',done:false,speed:14},true);
+ if(page==='drive'&&drive&&!drive.done){cancelAnimationFrame(anim);clock=0;anim=requestAnimationFrame(loop)}
+ if(page==='review'&&(lastDrive||state.prefs.lastDrive))paint($('#replay'),lastDrive||state.prefs.lastDrive);
+}
+function startQuiz(mode, items=qs.map((_,i)=>i)){
+ state.market='LC';state.quiz={mode,items,i:0,answers:{},checks:{},deadline:mode==='mock'?Date.now()+300000:null};save();route('test')
+}
+function readQuestion(){const s=state.quiz;if(s&&s.i<s.items.length){const q=qs[s.items[s.i]];speak(q[1]+' '+q[2].map((a,i)=>String.fromCharCode(65+i)+'. '+a).join('. '))}}
+function testView(){
+ const s=state.quiz;if(!s)return heading('Practice test','Begin a test to see your questions.')+go('Find a test','learner',true);
+ if(s.i===s.items.length)return heading('Review and submit','Check answered and skipped questions before submitting.')+list(s.items.map((q,i)=>[i+1,qs[q][0],s.answers[q]===undefined?'Unanswered':'Answered']),['Question','Topic','Status'])+'<div class="row">'+act('Back to questions','prev')+act('Submit practice test','submit',true)+'</div>';
+ const id=s.items[s.i],q=qs[id],checked=s.checks[id],left=s.deadline?Math.max(0,Math.ceil((s.deadline-Date.now())/1000)):0;
+ return heading(s.mode==='mock'?'Timed Mock':'Quick Practice','Saint Lucia • Private car • Sample content')+'<div class="box"><div class="row"><strong>Question '+(s.i+1)+' of '+s.items.length+'</strong><span class="tag">'+q[0]+'</span>'+(s.deadline?'<span id="timer">'+left+' seconds left</span>':'')+'</div><div class="bar"><i style="width:'+((s.i+1)/s.items.length*100)+'%"></i></div><h2>'+q[1]+'</h2><div class="choices">'+q[2].map((a,i)=>'<button class="btn '+(s.answers[id]===i?'chosen ':'')+(checked?(i===q[3]?'correct':s.answers[id]===i?'wrong':''):'')+'" data-act="answer:'+i+'" aria-pressed="'+(s.answers[id]===i)+'" '+(checked?'disabled':'')+'>'+String.fromCharCode(65+i)+'. '+a+'</button>').join('')+'</div>'+(checked?note(q[4]):'')+'<div class="row">'+act('Read aloud','readQ')+(s.i>0?act('Back','prev'):'')+(s.mode==='mock'||checked?act(s.i+1===s.items.length?'Review answers':'Next question','next',true):'<button class="btn primary" data-act="check" '+(s.answers[id]===undefined?'disabled':'')+'>Check answer</button>')+go('Save and exit','progress')+'</div></div>'
+}
+function submitQuiz(){const s=state.quiz;if(!s)return;const missed=s.items.filter(i=>s.answers[i]!==qs[i][3]);quizResult={...s,missed};state.prefs.result=quizResult;state.quiz=null;remember(s.mode==='mock'?'Timed mock':'Theory practice',(s.items.length-missed.length)+' / '+s.items.length);route('results')}
+function resultView(){const s=quizResult||state.prefs.result;if(!s)return heading('Practice result','Complete a test to see your score.')+go('Find a test','learner');
+ const missed=s.missed;return heading('Practice score: '+(s.items.length-missed.length)+' / '+s.items.length,'Your driving-theory practice result')+(missed.length?note('Work on '+[...new Set(missed.map(i=>qs[i][0]))].join(', ')):note('All answers correct. Try a developing hazard next.'))+'<div class="row">'+(missed.length?act('Retry missed questions','retry',true):go('Try a road scenario','map',true))+go('Study guide','study')+go('My progress','progress')+'</div>'+s.items.map(i=>{const q=qs[i];return '<details class="box section"><summary>'+q[1]+'</summary><p>Your answer: '+(q[2][s.answers[i]]??'Unanswered')+'</p><p>Correct answer: '+q[2][q[3]]+'</p><p>'+q[4]+'</p></details>'}).join('')+'<p><a href="https://www.govt.lc/services/apply-to-enroll-for-drivers-theory-test" target="_blank" rel="noopener">Saint Lucia Government theory test information ↗</a></p>'}
+const areas={
+ north:{name:'Union & Castries',road:'Castries–Gros Islet corridor',hint:'Urban approaches, merging traffic and a marked crossing.',query:'Union Castries Saint Lucia Division of Transport',bbox:'-61.017,13.990,-60.945,14.084',length:430,cross:178,traffic:250,wall:355,edge:[271,329],bend:1.0,refs:'https://homeaffairs.govt.lc/ministries/public-service-information-and-broadcasting/transport'},
+ west:{name:'Millennium Highway & Cul de Sac',road:'Millennium Highway / West Coast Road',hint:'A bend, an exposed edge and oncoming traffic.',query:'Cul de Sac Roundabout Saint Lucia',bbox:'-61.045,13.930,-60.960,14.025',length:510,cross:146,traffic:300,wall:437,edge:[325,402],bend:1.45,refs:'https://investstlucia.com/file/2025/05/Economic-and-Social-Review-2024.pdf'},
+ south:{name:'Vieux Fort',road:'Vieux Fort / Cedar Heights',hint:'A town approach with a pedestrian crossing and roadside obstacles.',query:'Cedar Heights Vieux Fort Saint Lucia',bbox:'-60.984,13.712,-60.925,13.766',length:390,cross:134,traffic:228,wall:322,edge:null,bend:.56,refs:'https://investstlucia.com/file/2025/05/Economic-and-Social-Review-2024.pdf'}
+};
+function areaFor(d){return areas[d?.region]||areas[state.region]||areas.north}
+function mapView(){
+ const a=areaFor(), mapURL='https://www.openstreetmap.org/export/embed.html?bbox='+encodeURIComponent(a.bbox)+'&layer=mapnik';
+ const aerialURL='https://www.openstreetmap.org/?bbox='+encodeURIComponent(a.bbox);
+ const google='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a.query);
+ if(state.market!=='LC')return heading('Find a route','Choose a jurisdiction to see its road coverage.')+'<div class="box">'+marketField()+note('This jurisdiction needs a verified map and local practice pack.')+act('Switch to Saint Lucia sample','switchLC')+'</div>';
+ return heading('Saint Lucia road atlas','Explore real geography and choose a related demonstration drive.')+'<div class="box">'+marketField()+'</div><div class="grid section"><div class="box"><h2>Choose a practice area</h2><div class="map-choices">'+Object.entries(areas).map(([id,r])=>'<button class="btn '+(state.region===id?'primary':'')+'" aria-pressed="'+(state.region===id)+'" data-act="area:'+id+'">'+r.name+'</button>').join('')+'</div><h3>'+a.road+'</h3><p>'+a.hint+'</p><span class="tag">'+a.length+' m · illustrative driving course</span><div class="row">'+act('Drive this practice course','drive:route',true)+act('Practise a hazard','drive:hazard')+(state.prefs.drive?act('Resume saved drive','resumeDrive'):'')+'</div></div><div class="box"><h2>Street map</h2><p>See the real roads online or use the practice diagram below.</p><div class="row">'+act('Load street map','liveMap')+'<a class="btn" target="_blank" rel="noopener" href="'+esc(google)+'">Google Maps ↗</a><a class="btn" target="_blank" rel="noopener" href="'+esc(aerialURL)+'">OpenStreetMap ↗</a></div><div id="localMap" data-map="'+esc(mapURL)+'"></div><small>Online street map © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.</small><h3>Practice diagram</h3>'+stripMap(a)+'</div></div><div class="box section"><h2>Licensing and test information</h2><p><a target="_blank" rel="noopener" href="https://homeaffairs.govt.lc/ministries/public-service-information-and-broadcasting/transport">Division of Transport, Union, Castries ↗</a> · <a target="_blank" rel="noopener" href="https://www.govt.lc/ministries/infrastructure-port-services-and-transport/vieux-fort-licensing-department">Vieux Fort Licensing Department listing ↗</a> · <a target="_blank" rel="noopener" href="https://www.govt.lc/services/apply-to-enroll-for-a-drivers-practical-test">Official practical-test information ↗</a></p><p>Confirm your appointment location with Transport. Practice courses demonstrate local road types using constructed geometry and do not represent official examination routes.</p><a target="_blank" rel="noopener" href="'+a.refs+'">Road or area reference ↗</a></div>';
+}
+function stripMap(a){
+ const x=z=>32+376*z/a.length;
+ return '<svg class="map" viewBox="0 0 440 102" role="img" aria-label="Practice course distance diagram showing start, crossing, passing traffic and finish"><path d="M32 52H408" stroke="#1e5963" stroke-width="9" stroke-linecap="round"/>'+[[0,'Start'],[a.cross,'Crossing'],[a.traffic,'Traffic'],[a.length,'Finish']].map(([z,label],i)=>'<circle cx="'+x(z)+'" cy="52" r="8" fill="#f6d568" stroke="#173c42" stroke-width="2"/><text x="'+x(z)+'" y="'+(i%2?82:29)+'" text-anchor="middle" fill="#173c42" font-size="14">'+label+'</text>').join('')+'</svg>';
+}
+function sandboxView(){
+ const counts=[['Attempts',state.history.length],['Assignments',state.assign.length],['Referrals',state.cases.length],['Campaigns',state.campaign.length],['Drafts',state.drafts.length],['Orders',state.billing.length]];
+ return heading('Demo data & reset','Sample data and test activity are stored only in this browser.')+'<div class="stats">'+counts.map(([k,v])=>'<div class="stat"><strong>'+v+'</strong>'+k+'</div>').join('')+'</div><div class="grid section">'+card('Walk the pilot','Sample school, fleet, insurer, court and local hazard records are ready to open.',go('Learner drivers','learner',true)+' '+go('Fleet workspace','fleet')+' '+go('Referral workflow','court'))+card('Lovable handoff','Export a configuration manifest with route names, status and prompt mapping. It excludes user records, results, referrals and orders.',act('Download clean manifest','manifest')+' '+go('Prompts 1–30 coverage','matrix'))+'</div><div class="reset-panel"><h2>Reset this prototype</h2><p>Reload the fictional sample records, or clear samples and testing activity for an empty start.</p><details><summary>Choose a reset</summary><div class="row">'+act('Reload Saint Lucia samples','resetDemo')+' '+act('Clear all local demo records','resetClean')+'</div></details></div>';
+}
+function branchButtons(ids){return '<div class="row">'+ids.map(id=>act(({alcohol:'Alcohol',cannabis:'Cannabis',medicine:'Medication',fatigue:'Fatigue'})[id],'branch:'+id)).join('')+'</div>'}
+function branchView(){const b=branches[activeBranch];return heading('Make the safer decision',b[0])+'<div class="box"><div class="choices">'+[0,1].map(i=>act(b[1+((i+branchOffset)%2)],'choose:'+(i+branchOffset)%2)).join('')+'</div>'+(branchAnswer===null?'':note((branchAnswer===0?'Safer choice. ':'Try another choice. ')+b[3],branchAnswer!==0)+act('Try again','resetBranch')+' '+go('More safety challenges','licensed'))+'</div>'}
+const summaries={school:['Assign a lesson','Help learners practise before and after their driving lessons.'],fleet:['Train my drivers','Assign professional driving, reversing and refresher courses.'],insurance:['Sponsor a safety programme','Offer training seats and review aggregate learning outcomes.'],ministry:['Review country coverage','Review regional packs and locally submitted road hazards.'],advocacy:['Explore a campaign','Share practical challenges on distraction, impairment and speaking up.']};
+function metrics(values){
+ return '<div class="stats section" aria-label="Dashboard summary">'+values.map(([label,num])=>'<div class="stat"><strong>'+esc(num)+'</strong>'+esc(label)+'</div>').join('')+'</div>';
+}
+function partnerView(role){
+ const [title,desc]=summaries[role];let h=heading(tabs[role],desc)+note('Demo workspace. Records are local to this browser. Use fictional names and references.')+'<div class="grid">';
+ if(role==='school'||role==='fleet'){
+ const items=state.assign.filter(x=>x.role===role);
+ const complete=items.filter(x=>x.status==='Completed').length;
+ h=h.replace('<div class="grid">',metrics([['Assignments',items.length],['Awaiting completion',items.length-complete],['Completed',complete],[role==='school'?'Lesson observations':'Demo orders',role==='school'?state.logs.length:state.billing.length]])+'<div class="grid section">');
+ h+=card(title,'Create a local training assignment.','<label>Participant alias <input id="alias" maxlength="32" placeholder="Driver 01"></label><label>Course <select id="course">'+options({hazard:'Developing hazards',phone:'Phone distraction',fleet:'Professional driver',route:'Practical route'})+'</select></label>'+act('Create assignment','assign:'+role,true));
+ h+=role==='school'?card('Supervised practice log','Record practice observed in a driving lesson.','<label>Observation <input id="observation" maxlength="90" placeholder="Practised larger following gaps"></label>'+act('Save observation','log')+state.logs.map(l=>'<p>'+esc(l)+'</p>').join('')):card('Fleet seat planning','Estimate training for a demonstration cohort at US$10 per seat.','<label>Seats <input type="number" id="seats" min="1" max="1000" value="10"></label>'+act('Calculate demo order','seats')+' '+act('Record demo purchase','purchase')+'<p id="quote"></p><p>'+state.billing.length+' local order(s)</p>');
+ h+='</div><h2>Assignments</h2>'+(items.length?'<div class="grid">'+items.map(x=>card(esc(x.alias),esc(scenarios[x.course][0]+' · '+x.status),x.status==='Completed'?'<span class="tag">Demo completion verified</span>':act('Launch assigned exercise','assignment:'+x.id))).join('')+'</div>':note('Create an assignment to test this workflow.'));
+ return h}
+ if(role==='ministry')return h+card('Country packs','Check available and planned content.','<label>Market <select id="market">'+options(Object.fromEntries(Object.entries(markets).map(([k,v])=>[k,v[0]+' · '+v[2]])),state.market)+'</select></label>'+go('View route availability','map'))+card('Local hazard review','Submit a fictional location and hazard for editorial review.','<label>Location and hazard <input id="draft" maxlength="90" placeholder="Sample crossing near school"></label>'+act('Submit draft','draft',true)+' '+go('Review drafts','admin'))+'</div>';
+ return h+card(title,'Set up a simulated campaign for your audience.','<label>Campaign title <input id="camp" maxlength="40" placeholder="Safe rides pilot"></label><label>Module <select id="module">'+options({phone:'One Message Can Wait',alcohol:'Fit to Drive?',passenger:'Speak Up'})+'</select></label>'+act('Create campaign','campaign:'+role,true))+card('Learning measures','Aggregate results from this local demo.','<div class="stats"><div class="stat"><strong>'+state.history.length+'</strong>Activity outcomes</div><div class="stat"><strong>'+state.campaign.filter(x=>x.role===role).length+'</strong>Campaigns</div></div><p>Practice results illustrate engagement and learning. Crash and claims effects require separate evaluation.</p>')+'</div><h2>Campaigns</h2><div class="grid">'+state.campaign.filter(x=>x.role===role).map(x=>card(esc(x.title),x.module==='phone'?'Phone distraction':x.module==='alcohol'?'Safe ride':'Passenger intervention',act('Open challenge',(x.module==='phone'?'drive:':'branch:')+x.module))).join('')+'</div>';
+}
+function courtView(){return heading('Courts & Probation','Test assignment, completion evidence and human review with fictional cases.')+note('Synthetic workflow. No live court authorization, identity check or compliance determination.',true)+'<div class="box"><label>Fictional reference <input id="ref" maxlength="32" placeholder="DEMO-001"></label><label>Deadline <input type="date" id="due"></label>'+act('Create sample referral','referral',true)+'</div><h2>Referrals</h2>'+metrics([['Assigned',state.cases.filter(x=>x.status==='Assigned').length],['Evidence ready',state.cases.filter(x=>x.status==='Evidence ready').length],['Review requested',state.cases.filter(x=>x.status==='Review requested').length],['Verified',state.cases.filter(x=>x.status==='Verified').length]])+'<div class="grid section">'+state.cases.map(x=>card(esc(x.ref),esc(x.status+(x.due?' · due '+x.due:'')),(x.status==='Assigned'?act('Run assigned safety lesson','case:'+x.id):'')+(x.status==='Evidence ready'?act('Verify local evidence','verify:'+x.id)+' '+act('Refer for human review','dispute:'+x.id):'')+(x.status==='Review requested'?act('Resolve demo review','verify:'+x.id):'')+(x.status==='Verified'?'<p>Demo evidence reference: '+esc(x.id)+'</p>':''))).join('')+'</div>'}
+function adminView(){return heading('Platform Administration','Inspect simulated authoring, recovery, and operational events.')+note('Prototype controls persist on this device. Production permissions, monitoring and automation require a backend.')+'<div class="grid">'+card('Scenario studio','Create a structured draft from a reviewed template.','<label>Title <input id="draft" maxlength="90" placeholder="Sample school crossing"></label><label>Template <select id="template">'+options(Object.fromEntries(Object.entries(scenarios).map(([k,v])=>[k,v[0]])))+'</select></label>'+act('Generate rules-based draft','draft',true))+card('Recovery drills','Test the fallback you would give a learner.',act('Simulate AI interruption','faultAI')+' '+act('Simulate weak connectivity','faultNet')+' '+act('Restore defaults','restore'))+card('Product coverage','Check where the 30 prompts are represented.',go('Open coverage matrix','matrix'))+'</div><h2>Scenario drafts</h2><div class="grid">'+state.drafts.map((x,i)=>card(esc(x.title),esc(scenarios[x.template][0]+' · '+x.status),act('Preview draft','drive:'+x.template)+' '+(x.status==='Draft'?act('Approve demo','approve:'+i):''))).join('')+'</div><h2>Local activity log</h2>'+(state.events.length?list(state.events,['Time','Event']):note('Recovery and authoring events will appear here.'))}
+const curve=(z,a)=>a.bend*(.8*Math.sin(z/94)+.65*Math.sin(z/52));
+function paint(canvas,d,hero=false){
+ if(!canvas)return;const a0=areaFor(d),crossing=a0.cross,obstacles=[{z:crossing,kind:'cross'},{z:a0.traffic,kind:'opposite'},{z:a0.wall,kind:'wall'}];const c=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
+ const sky=c.createLinearGradient(0,0,0,h*.65);sky.addColorStop(0,'#4f8f9d');sky.addColorStop(1,'#dce3b5');c.fillStyle=sky;c.fillRect(0,0,w,h);
+ const poly=(points,color)=>{c.fillStyle=color;c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fill()};
+ const hz=h*.38;c.fillStyle='#f8dc91';c.beginPath();c.arc(w*.76,h*.19,h*.061,0,7);c.fill();
+ poly([[0,hz],[w*.16,h*.16],[w*.24,h*.23],[w*.39,h*.12],[w*.52,h*.29],[w*.64,h*.21],[w*.85,hz],[w,h*.27],[w,h*.60],[0,h*.6]],'#49796a');
+ poly([[0,h*.36],[w*.17,h*.28],[w*.32,h*.39],[w*.55,h*.3],[w*.73,h*.31],[w,h*.43],[w,h*.65],[0,h*.65]],'#305f50');
+ function proj(dist){let depth=1/(1+dist/18),half=w*.47*depth;
+ return {y:hz+h*.70*depth,x:w/2+half*(curve(d.z+dist,a0)-curve(d.z,a0)-d.x),half}}
+ for(let t=145;t>=0;t-=1){const a=proj(t),b=proj(t+1),stripe=Math.floor((d.z+t)/5)%2;const rect=(l,r,col)=>poly([[a.x+a.half*l,a.y],[a.x+a.half*r,a.y],[b.x+b.half*r,b.y],[b.x+b.half*l,b.y]],col);rect(-12,12,stripe?'#78935e':'#6e8a54');if(a0.edge&&d.z+t>a0.edge[0]&&d.z+t<a0.edge[1])rect(1.20,12,'#427c80');rect(-1.06,1.06,'#dfdfbb');rect(-1,1,stripe?'#3d4241':'#444947');if(stripe)rect(-.018,.018,'#f3daa1');if(Math.abs(d.z+t-crossing)<2.6)for(let i=-.82;i<.85;i+=.24)rect(i,i+.14,'#fff5cf')}
+ for(let z=Math.ceil((d.z+4)/12)*12+132;z>d.z+4;z-=12){const p=proj(z-d.z),r=p.half*.17;[1.32,-1.28].forEach((s,i)=>{if(s>0&&a0.edge&&z>a0.edge[0]&&z<a0.edge[1])return;const x=p.x+p.half*s;c.fillStyle='#4f4a33';c.fillRect(x-r*.13,p.y-r*.87,r*.22,r*.89);poly([[x-r*.86,p.y-r*.53],[x-r*.56,p.y-r*2],[x,p.y-r*2.8],[x+r*.55,p.y-r*1.85],[x+r*.82,p.y-r*.54]],i?'#274f39':'#3b6950')})}
+ for(const ob of [...obstacles].reverse()){
+ const dist=ob.z-d.z;if(dist<3||dist>145)continue;const p=proj(dist),sz=p.half*.27;
+ if(ob.kind==='cross'){const x=p.x-p.half*1.16;c.fillStyle='#ece6c2';c.fillRect(x-2,p.y-sz*1.7,4,sz*1.7);poly([[x,p.y-sz*2.6],[x-sz*.58,p.y-sz*1.6],[x+sz*.58,p.y-sz*1.6]],'#f4c968');const u=p.x-p.half*.62;c.fillStyle='#202f2d';c.fillRect(u-sz*.11,p.y-sz*.65,sz*.22,sz*.65);c.beginPath();c.arc(u,p.y-sz*.72,sz*.14,0,7);c.fill()}
+ if(ob.kind==='opposite'){const x=p.x+p.half*.49;c.fillStyle='#d39846';c.fillRect(x-sz,p.y-sz*.64,sz*2,sz*.59);poly([[x-sz*.57,p.y-sz*.65],[x-sz*.35,p.y-sz*1.14],[x+sz*.42,p.y-sz*1.14],[x+sz*.64,p.y-sz*.65]],'#a4bfba');c.fillStyle='#fff5c7';[x-sz*.76,x+sz*.56].forEach(q=>c.fillRect(q,p.y-sz*.46,sz*.20,sz*.17))}
+ if(ob.kind==='wall'){const x=p.x+p.half*1.07;c.fillStyle='#cbc4a9';c.fillRect(x,p.y-sz*.5,p.half*.8,sz*.5)}
+ }
+ if(hero){const x=w*.57,y=h*.72;poly([[x-37,y],[x-28,y-28],[x+16,y-34],[x+36,y],[x+31,y+18],[x-33,y+18]],'#e1f896');c.fillStyle='#254542';c.fillRect(x-23,y-21,43,14);c.fillStyle='#f7a87c';c.fillRect(x-29,y+4,12,5);c.fillRect(x+17,y+4,12,5)}
+ else{
+ poly([[0,h],[0,h*.91],[w*.29,h*.87],[w*.72,h*.87],[w,h*.91],[w,h]],'#122b2d');
+ if(d.park){c.fillStyle='#132d2cdd';c.fillRect(0,h*.18,w,h*.65);c.fillStyle='white';c.font='bold '+Math.round(w/23)+'px system-ui';c.textAlign='center';c.fillText('Vehicle inspection',w/2,h*.42);c.textAlign='start'}
+ }
+}
+let assignmentId=null,caseId=null;
+function startDrive(id,old=null,context={}){
+ if(!scenarios[id])return;
+ state.market='LC';
+ if(state.offline){eventLog('Low-data alternative opened');activeBranch='passenger';branchAnswer=null;route('branch');return}
+ assignmentId=context.assignment||null;caseId=context.referral||null;delete state.prefs.drive;save();keys={};drive={id,region:old?.region||context.region||state.region,z:0,x:-.47,speed:0,distance:0,seen:false,phone:false,notice:false,done:false,braked:false,steered:false,trace:[],park:id==='fleet',...old};
+ route('drive');speak('Keep left. Watch for the crossing and oncoming traffic.')
+}
+function driveView(){
+ if(!drive||drive.done)return heading('Drive the Route','Choose a route to start a new attempt.')+go('Find a route','map',true);
+ return heading(scenarios[drive.id][0],scenarios[drive.id][1])+'<div class="box"><div class="row"><span class="tag">'+areaFor(drive).name+' · private car</span><strong id="dash">0 km/h</strong><span id="dist"></span></div><canvas class="race" id="race" width="840" height="440" role="img" aria-label="Perspective view of the training road"></canvas><div id="driveStatus" class="note" role="status">'+(drive.park?'Identify the visibly damaged tyre before starting.':'Keep left. Use arrow keys or hold the controls below.')+'</div><div class="row" id="phoneChoice" hidden></div>'+(drive.park?'<div class="row">'+act('Report damaged tyre and use a checked vehicle','inspect',true)+'</div>':'')+'<div class="drivekeys">'+['Left','Right','Accelerate','Brake','Reverse'].map((v,i)=>'<button class="btn" data-key="'+['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','r'][i]+'">'+v+'</button>').join('')+'</div><div class="row">'+act('Read directions','directions')+go('Save and exit','progress')+'</div></div>';
+}
+function finishDrive(reason){
+ if(!drive||drive.done)return;
+ drive.done=true;drive.reason=reason;lastDrive={...drive,trace:[...(drive.trace||[]),{z:drive.z,x:drive.x}]};delete state.prefs.drive;state.prefs.lastDrive=lastDrive;
+ remember(scenarios[drive.id][0],reason);
+ if(assignmentId&&reason==='Completed'){const a=state.assign.find(x=>x.id===assignmentId);if(a)a.status='Completed'}
+ if(caseId&&reason==='Completed'){const a=state.cases.find(x=>x.id===caseId);if(a)a.status='Evidence ready'}
+ state.prefs.lastContext={assignment:assignmentId,referral:caseId,region:drive.region};save();route('review');
+}
+function loop(now){
+ if(page!=='drive'||!drive||drive.done)return;
+ const d=drive,a0=areaFor(d),crossing=a0.cross,dt=Math.min(.035,(now-(clock||now))/1000);clock=now;
+ if(!d.park){
+ const throttle=!!keys.ArrowUp,brake=!!keys.ArrowDown,reverse=!!keys.r;
+ d.speed=Math.max(reverse?-4:0,Math.min(24,d.speed+(throttle?7:reverse?-4:brake?-14:-1.45)*dt));
+ if(brake)d.speed=Math.max(0,d.speed-9*dt);
+ if(keys.ArrowRight||keys.ArrowLeft)d.steered=true;
+ d.x+=((!!keys.ArrowRight-!!keys.ArrowLeft)*Math.min(1.6,Math.abs(d.speed)*.085)-Math.max(0,d.speed-14)*.068*Math.cos(d.z/66))*dt;
+ const previous=d.z;d.z=Math.max(0,d.z+d.speed*dt);d.distance+=Math.abs(d.z-previous);
+ if(!d.trace.length||Math.abs(d.z-d.trace.at(-1).z)>1.4){d.trace.push({z:d.z,x:d.x});if(d.trace.length>160)d.trace.shift()}
+ if(d.z>crossing-34&&d.z<crossing&&d.speed<7&&brake)d.braked=true;
+ if(d.id==='phone'&&d.z>120&&!d.notice){d.notice=true;const el=$('#phoneChoice');el.hidden=false;el.innerHTML=act('Open simulated message','phoneOpen')+' '+act('Leave phone alone','phoneIgnore')}
+ if(d.phone&&now<d.phoneUntil){const c=$('#race').getContext('2d');paint($('#race'),d);c.fillStyle='#122b2de8';c.fillRect(170,90,500,200);c.fillStyle='white';c.font='24px system-ui';c.fillText('Simulated message: Are you close?',228,196);}
+ else paint($('#race'),d);
+ if(d.z>=crossing&&previous<crossing&&d.speed>7&&d.x<.25){finishDrive('Crossing collision');return}
+ if(d.z>=a0.traffic&&previous<a0.traffic&&d.x>.15){finishDrive('Oncoming collision');return}
+ if(Math.abs(d.x)>1.15){finishDrive(a0.edge&&d.z>a0.edge[0]&&d.z<a0.edge[1]&&d.x>0?'Roadway departure at drop-off':'Roadside collision');return}
+ if(d.z>=a0.length){finishDrive('Completed');return}
+ const warning=d.z>crossing-56&&d.z<crossing?'Crossing ahead. Slow and prepare to yield.':d.z>=crossing&&d.z<a0.traffic+7?'Oncoming traffic. Keep left.':a0.edge&&d.z>a0.edge[0]&&d.z<a0.edge[1]?'Bend with an exposed edge. Hold your lane.':'Keep left and leave room to react.';
+ if($('#driveStatus').textContent!==warning)$('#driveStatus').textContent=warning;
+ if(!d.seen&&d.z>crossing-54){d.seen=true;speak('Crossing ahead. Prepare to yield.')}
+ }else paint($('#race'),d);
+ $('#dash').textContent=Math.round(Math.abs(d.speed)*3.6)+' km/h';$('#dist').textContent=Math.min(a0.length,Math.floor(d.z))+' / '+a0.length+' m';
+ anim=requestAnimationFrame(loop);
+}
+function reviewView(){
+ const d=lastDrive||state.prefs.lastDrive;if(!d)return heading('What Happens Next?','Complete a drive to review the outcome.')+go('Find a route','map');
+ const safe=d.reason==='Completed', lesson=safe?'You reached the finish. Repeat on the same route and compare one choice.':d.reason==='Crossing collision'?'Ease off earlier and approach the crossing ready to stop.':d.reason==='Oncoming collision'?'Check road position early and hold your lane through the bend.':'Reduce speed before the bend and leave room between the vehicle and the road edge.';
+ return heading('What Happens Next?',safe?'Route completed':'Simulated '+d.reason.toLowerCase())+'<div class="stats"><div class="stat"><strong>'+Math.round(d.z)+' m</strong>Route position</div><div class="stat"><strong>'+Math.round(Math.abs(d.speed)*3.6)+' km/h</strong>Speed at outcome</div><div class="stat"><strong>'+(d.phone?'Opened':'Not opened')+'</strong>Simulated message</div></div>'+note((state.ai?'Practice coach: ':'Prepared feedback: ')+lesson,!safe)+'<div class="grid section">'+card('Replay the decision','Watch the road position of your final approach.', '<canvas class="race" id="replay" width="440" height="230" aria-label="Recorded approach"></canvas>'+act('Play approach replay','replay'))+card('Possible consequences','Illustrative outcomes depend on circumstances.',safe?'<p>Early preparation leaves time to respond if the situation changes.</p>':'<details><summary>People and financial impact</summary><p>An injury can lead to care costs, lost income and long-term family responsibilities. A fatal outcome can permanently alter a family’s life. Repair and replacement can add costs.</p><p>Any legal outcome depends on the jurisdiction and the facts.</p></details>')+card('Retry or compare','Rewind near the decision, or repeat the complete route.',act('Retry this moment','rewind',true)+' '+act('Save as first drive','baseline')+' '+act('Repeat full drive','repeat'))+'</div>'+(baseline?'<h2>Comparison</h2>'+list([['First drive',baseline.reason,Math.round(baseline.speed*3.6)+' km/h',Math.round(baseline.z)+' m'],['Latest drive',d.reason,Math.round(d.speed*3.6)+' km/h',Math.round(d.z)+' m']],['Run','Outcome','Final speed','Position']):'')+'<div class="row">'+go('See progress','progress')+go('Return to route finder','map')+'</div>';
+}
+const matrix=[
+['1','Home and navigation','home','Audience tabs and learner-first landing'],
+['2','Test finder','learner','Country and class selection, published demo and planned markets'],
+['3','Question player','test','Selection, check, timer, review and submit'],
+['4','Results and next steps','results','Explanations, weak topics and retry'],
+['5','Progress and interruption','progress','Local history and saved attempts'],
+['6','Release checks','matrix','Workflow mapping, test and production gaps'],
+['7','Centre and route finder','map','Three Saint Lucia areas with street maps, sample courses and official licensing links'],
+['8','Driving simulator','map','Playable perspective-rendered road course'],
+['9','Consequences','review','Incident-specific feedback, replay and retry'],
+['10','Distracted driving','licensed','In-game notification and comparison'],
+['11','Partner campaigns','insurance','Demo campaign creation and local metrics'],
+['12','Alcohol, drugs and fatigue','licensed','Branching safeguards before departure'],
+['13','Defensive habits','licensed','Bends, hazards and follow-up'],
+['14','Advocacy and safe rides','family','Passenger role-play and plan'],
+['15','Voice access','settings','Browser speech and optional limited commands'],
+['16','Development plan','progress','Topic feedback and next exercise'],
+['17','Advanced roadcraft','licensed','Hazards and emergency call decisions'],
+['18','Instructor practice logs','school','Assignments and supervisor observations'],
+['19','Post-licence practice','licensed','Short refresher exercises'],
+['20','Public improvement','licensed','Self-directed practice pathway'],
+['21','Court referral','court','Synthetic assignment, evidence and review'],
+['22','Fleet academy','fleet','Training assignment and indicative quote'],
+['23','Vehicle check','licensed','Tyre inspection decision'],
+['24','Decision lab','licensed','Saved first drive and comparison'],
+['25','Local hazard library','ministry','Submit, preview and approve a demo draft'],
+['26','Retention follow-up','progress','On-device follow-up plan'],
+['27','Simulation engine','map','Custom canvas render and client-side dynamics'],
+['28','Scenario studio','admin','Template draft generation and preview'],
+['29','Coaching and scoring','review','Deterministic scoring and prepared fallback'],
+['30','Operations and recovery','admin','Local fault drills, sample reset, clean handoff manifest and event log']
+];
+function matrixView(){return heading('Prompts 1–30 coverage','Open the workflow that represents each requirement in this prototype.')+note('Production follow-through includes licensed per-country geometry, real partner authentication and data isolation, study pack review, payments, court approvals, server backups, monitoring, AI integration and device testing.')+'<div class="scroll"><table><thead><tr><th>Prompt</th><th>Workflow</th><th>Prototype implementation</th><th>Open</th></tr></thead><tbody>'+matrix.map(([n,t,p,d])=>'<tr><td>'+n+'</td><td>'+t+'</td><td>'+d+'</td><td>'+go('View',p)+'</td></tr>').join('')+'</tbody></table></div>'}
+function createId(){return (globalThis.crypto?.randomUUID?.()||String(Date.now())+Math.random().toString(36).slice(2)).slice(0,12)}
+function value(id){return $('#'+id)?.value.trim()||''}
+function announce(s){const el=$('#voiceStatus');if(el)el.textContent=s}
+function listen(){
+ const Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Rec){announce('Speech commands are unavailable in this browser. Use the on-screen controls.');return}
+ const r=new Rec();r.lang=state.lang;r.onresult=e=>{
+ const t=e.results[0][0].transcript.toLowerCase().trim();
+ if(t.includes('practice'))route('learner');else if(t.includes('progress'))route('progress');else if(t.includes('read')){speak('Voice directions are ready.',true);announce('Command received: read.')}else announce('Try “practice”, “progress” or “read”.')
+ };r.onerror=()=>announce('Speech input could not start. The on-screen controls are available.');
+ try{r.start();announce('Listening. Say practice, progress, or read.')}catch{announce('The microphone could not be started.')}
+}
+function action(raw){
+ const split=raw.indexOf(':');const a=split<0?raw:raw.slice(0,split),v=split<0?'':raw.slice(split+1);
+ const q=state.quiz, n=Number(v), d=lastDrive||state.prefs.lastDrive;
+ switch(a){
+ case 'quick':startQuiz('quick');break;case 'mock':startQuiz('mock');break;
+ case 'resumeQuiz':if(q)route('test');break;
+ case 'switchLC':state.market='LC';save();render();break;
+ case 'flash':flash=(flash+1)%qs.length;render();break;
+ case 'readFlash':speak(qs[flash][1],true);break;
+ case 'topic':startQuiz('quick',[flash]);break;
+ case 'answer':if(q&&q.items[q.i]!==undefined&&!q.checks[q.items[q.i]]){q.answers[q.items[q.i]]=n;save();render()}break;
+ case 'check':if(q?.answers[q.items[q.i]]!==undefined){q.checks[q.items[q.i]]=true;save();render()}break;
+ case 'prev':if(q){q.i=Math.max(0,q.i-1);save();render()}break;
+ case 'next':if(q){q.i=Math.min(q.items.length,q.i+1);save();render()}break;
+ case 'submit':submitQuiz();break;
+ case 'retry':{const r=quizResult||state.prefs.result;if(r?.missed.length)startQuiz('quick',r.missed);break}
+ case 'readQ':if(q?.items[q.i]!==undefined){const z=qs[q.items[q.i]];speak(z[1]+' '+z[2].join('. '),true)}break;
+ case 'drive':startDrive(v);break;
+ case 'resumeDrive':if(state.prefs.drive)startDrive(state.prefs.drive.id,state.prefs.drive,state.prefs.drive.context);break;
+ case 'inspect':if(drive)drive.park=false;break;
+ case 'area':if(areas[v]){state.region=v;save();render();document.querySelector('[data-act="area:'+v+'"]')?.focus()}break;
+ case 'liveMap':{const el=$('#localMap');if(el&&!el.querySelector('iframe')){const f=document.createElement('iframe');f.title='OpenStreetMap street map of '+areaFor().name;f.src=el.dataset.map;f.className='map-frame';f.referrerPolicy='no-referrer';el.appendChild(f)}}break;
+ case 'directions':speak('Keep left. Slow before the pedestrian crossing. Watch out for oncoming traffic.',true);break;
+ case 'phoneOpen':case 'phoneIgnore':if(drive){drive.phone=a==='phoneOpen';drive.phoneUntil=performance.now()+2800;$('#phoneChoice').hidden=true;$('#phoneChoice').innerHTML=''}break;
+ case 'replay':if(d){const st=performance.now();const trace=(d.trace||[]).slice(-25);function frame(ts){const c=$('#replay');if(!c)return;const f=Math.min(1,(ts-st)/2200);const pt=trace[Math.min(trace.length-1,Math.floor(f*trace.length))]||{z:d.z,x:d.x};paint(c,{...d,...pt});if(f<1)requestAnimationFrame(frame)}requestAnimationFrame(frame)}break;
+ case 'rewind':if(d)startDrive(d.id,{z:Math.max(0,d.z-46),x:-.47,park:false},state.prefs.lastContext);break;
+ case 'repeat':if(d)startDrive(d.id,null,state.prefs.lastContext);break;
+ case 'baseline':if(d){baseline={...d};render()}break;
+ case 'branch':if(branches[v]){activeBranch=v;branchAnswer=null;branchOffset=Object.keys(branches).indexOf(v)%2;route('branch');speak(branches[v][0]);}break;
+ case 'choose':if(branchAnswer===null)remember('Safety decision: '+activeBranch,n===0?'Safer choice':'Needs retry');branchAnswer=n;render();speak(branches[activeBranch][3]);break;
+ case 'resetBranch':branchAnswer=null;branchOffset=1-branchOffset;render();break;
+ case 'testVoice':speak('Slow down before the bend and watch the crossing.',true);announce('Spoken guidance requested.');break;
+ case 'listen':listen();break;
+ case 'ride':state.prefs.ride=value('ride');save();eventLog('Local safe-ride plan saved');$('#ride').insertAdjacentHTML('afterend','<p role="status">Plan saved on this device.</p>');break;
+ case 'follow':state.follow.push('Defensive driving refresher');save();render();break;
+ case 'assign':{const alias=value('alias'),course=value('course');if(!alias){$('#alias').focus();break}if(scenarios[course])state.assign.push({id:createId(),role:v,alias,course,status:'Assigned'});save();render();break}
+ case 'assignment':{const item=state.assign.find(x=>x.id===v);if(item)startDrive(item.course,null,{assignment:v});break}
+ case 'log':if(value('observation'))state.logs.unshift(value('observation'));save();render();break;
+ case 'seats':{const seats=Math.max(1,Math.min(1000,Math.floor(Number(value('seats'))||1)));$('#quote').textContent=seats+' seats · US$'+(seats*10).toLocaleString()+' · no charge';break}
+ case 'purchase':{const seats=Math.max(1,Math.min(1000,Math.floor(Number(value('seats'))||1)));state.billing.unshift({id:createId(),seats,total:seats*10});save();render();$('#quote').textContent='Demo order recorded for '+seats+' seats. No payment was collected.';break}
+ case 'campaign':if(value('camp'))state.campaign.unshift({title:value('camp'),module:value('module'),role:v});save();render();break;
+ case 'draft':if(value('draft')){state.drafts.unshift({title:value('draft'),template:value('template')||'hazard',status:'Draft'});eventLog('Scenario draft created');render()}break;
+ case 'approve':if(state.drafts[n]){state.drafts[n].status='Demo approved';eventLog('Scenario demo approved');render()}break;
+ case 'referral':if(value('ref')){state.cases.unshift({id:createId(),ref:value('ref'),due:value('due'),status:'Assigned'});save();render()}break;
+ case 'case':if(state.cases.some(c=>c.id===v&&c.status==='Assigned'))startDrive('hazard',null,{referral:v});break;
+ case 'verify':case 'dispute':{const c=state.cases.find(x=>x.id===v);if(c&&['Evidence ready','Review requested'].includes(c.status)){c.status=a==='verify'?'Verified':'Review requested';eventLog('Synthetic referral '+c.status.toLowerCase());render()}break}
+ case 'faultAI':state.ai=false;eventLog('AI interruption simulated; prepared feedback active');render();break;
+ case 'faultNet':state.offline=true;eventLog('Connectivity interruption simulated; lightweight exercise active');render();break;
+ case 'resetDemo':case 'resetClean':{
+ if(!window.confirm(a==='resetDemo'?'Replace all local testing activity with the initial sample records?':'Clear all sample records and testing activity from this browser?'))break;
+ state=demoState(a==='resetDemo');quizResult=null;lastDrive=null;drive=null;baseline=null;assignmentId=null;caseId=null;keys={};save();route('sandbox');break}
+ case 'manifest':{
+ const manifest={jurisdiction:'LC',geometry:'Illustrative; replace with approved source data',theme:state.theme,areas:Object.fromEntries(Object.entries(areas).map(([id,r])=>[id,{name:r.name,road:r.road,reference:r.refs}])),prompts:matrix.map(([id,title,screen])=>({id:Number(id),title,screen}))};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(manifest,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='SIDS_Saint_Lucia_Clean_Manifest.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);break}
+ case 'restore':state.ai=true;state.offline=false;eventLog('Demo services restored');render();break;
+ }
+}
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-go],[data-act]');if(!el)return;
+ $('#sidebar').classList.remove('open');$('#mobile').setAttribute('aria-expanded','false');
+ if(el.dataset.go)route(el.dataset.go);else action(el.dataset.act);
+});
+$('#mobile').onclick=()=>{const open=$('#sidebar').classList.toggle('open');$('#mobile').setAttribute('aria-expanded',String(open));if(open)$('#nav button').focus()};
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='market'&&markets[t.value]){state.market=t.value;save();render();$('#market').focus()}if(['voice','offline','ai'].includes(t.id)){state[t.id]=t.checked;save()}if(t.id==='language'){state.lang=t.value;save()}if(t.id==='theme'&&['flag','ocean','forest','contrast'].includes(t.value)){state.theme=t.value;document.body.dataset.theme=t.value;save()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#sidebar').classList.contains('open')){$('#sidebar').classList.remove('open');$('#mobile').setAttribute('aria-expanded','false');$('#mobile').focus()}if(page==='drive'&&['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','r'].includes(e.key)){e.preventDefault();keys[e.key]=true}});
+document.addEventListener('keyup',e=>keys[e.key]=false);window.addEventListener('blur',()=>keys={});
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-key]');if(b){e.preventDefault();b.setPointerCapture(e.pointerId);keys[b.dataset.key]=true}});
+for(const ev of ['pointerup','pointercancel','lostpointercapture'])document.addEventListener(ev,e=>{const b=e.target.closest('[data-key]');if(b)keys[b.dataset.key]=false});
+window.addEventListener('hashchange',()=>{const p=location.hash.slice(1);if(p!==page)route(p,false)});
+setInterval(()=>{const q=state.quiz;if(q?.deadline&&page==='test'){const left=Math.ceil((q.deadline-Date.now())/1000);if(left<=0)submitQuiz();else if($('#timer'))$('#timer').textContent=left+' seconds left'}},500);
+route(paths.includes(location.hash.slice(1))?location.hash.slice(1):'home',false);
+</script>
+</body>
+</html>
