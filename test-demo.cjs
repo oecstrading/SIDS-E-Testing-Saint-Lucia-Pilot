@@ -35,6 +35,18 @@ const checks=String.raw`
  assert.equal(JSON.parse(localStorage.getItem(key)).seeded,false);
  action('resetDemo');assert.equal(state.assign.length,4);assert.equal(state.cases.length,3);
  state.theme='ocean';render();assert.equal(document.body.dataset.theme,'ocean');
+ for(const id of ['showcase','clinic','readiness','impact','operations']){route(id);assert.ok($('#app').innerHTML.length>260)}
+ route('test');action('mock');action('flagQ');assert.ok(state.quiz.flags[0]);action('jump:4');assert.equal(state.quiz.i,4);submitQuiz();
+ route('readiness');action('retention:baseline');action('choose:0');assert.equal(state.prefs.retention[0].stage,'baseline');
+ route('readiness');action('retention:followup');action('choose:1');assert.equal(state.prefs.retention[1].outcome,'Needs retry');
+ route('operations');action('queue');action('drain');action('drain');assert.equal(state.prefs.ops.queued,false);
+ action('pauseSim');action('drive:route');assert.equal(page,'branch');route('operations');action('resumeSim');
+ route('clinic');action('labFinish:inspection');assert.match(state.prefs.labStatus,/Complete/);
+ state.prefs.inspection=Object.fromEntries(labModules.inspection.items.map((_,i)=>['inspection:'+i,true]));action('labFinish:inspection');assert.equal(drive.id,'fleet');
+ route('school');action('issueVoucher');const voucher=state.prefs.vouchers[0];route('readiness');
+ $('#voucher').value=voucher.code;action('redeem');assert.ok(voucher.used);action('redeem');assert.match(state.prefs.voucherMessage,/already/);
+ route('court');action('verify:LC-CASE-02');action('revoke:LC-CASE-02');assert.equal(state.cases.find(c=>c.id==='LC-CASE-02').status,'Review requested');
+ console.log('Passed showcase, mock flags, teaching lab, retention, voucher, court revocation and recovery checks.');
  console.log('Passed 11 navigation surfaces, guest quiz and mock, collision outcome, fleet completion, synthetic court verification, campaign, authoring, fallback and thirty-prompt coverage.');
 `;
 vm.runInContext(html.split('<script>')[1].split('</script>')[0]+checks,context);
